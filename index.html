@@ -1,115 +1,789 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Check-in WHS</title>
-<style>
-:root{--p:#6B2D8B;--pl:#8B4DAB;--pb:#F3EDF7;--g:#15803d;--r:#dc2626;--g50:#f9fafb;--g100:#f3f4f6;--g200:#e5e7eb;--g400:#9ca3af;--g600:#4b5563;--g800:#1f2937}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,sans-serif;background:var(--g50);color:var(--g800);line-height:1.5;min-height:100vh}
-.hd{background:var(--p);color:#fff;padding:16px 20px;text-align:center}
-.hd h1{font-size:18px;font-weight:600}.hd p{font-size:12px;opacity:.85;margin-top:2px}
-.ct{max-width:480px;margin:0 auto;padding:16px}
-.sc{background:#fff;border-radius:12px;padding:16px;margin-bottom:16px;border:1px solid var(--g200)}
-.gs{display:flex;align-items:center;gap:12px}
-.gi{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.gi.w{background:#FEF3C7}.gi.s{background:#D1FAE5}.gi.e{background:#FEE2E2}
-.gf{flex:1}.gl{font-size:13px;font-weight:600}
-.gl.w{color:#92400E}.gl.s{color:var(--g)}.gl.e{color:var(--r)}
-.gd{font-size:11px;color:var(--g400);margin-top:2px;font-family:monospace}
-.db{display:flex;gap:8px;margin-bottom:16px}
-.di{flex:1;background:#fff;border:1px solid var(--g200);border-radius:10px;padding:10px 12px;text-align:center}
-.dl{font-size:10px;color:var(--g400);text-transform:uppercase;letter-spacing:.05em}
-.dv{font-size:14px;font-weight:600;color:var(--g800);margin-top:2px;font-family:monospace}
-.st{font-size:13px;font-weight:600;color:var(--p);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;padding-left:2px}
-.fg{margin-bottom:14px}
-.fl{display:block;font-size:12px;font-weight:500;color:var(--g600);margin-bottom:5px}
-.fl .cn{color:var(--g400);font-size:11px}
-select,input[type="text"]{width:100%;padding:12px 14px;border:1.5px solid var(--g200);border-radius:10px;font-size:14px;font-family:system-ui,sans-serif;color:var(--g800);background:#fff;appearance:none;-webkit-appearance:none}
-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%239ca3af' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
-select:focus,input[type="text"]:focus{outline:none;border-color:var(--p)}
-select:disabled{background:var(--g100);color:var(--g400)}
-.si{display:flex;gap:4px;margin-bottom:20px}
-.sp{flex:1;height:4px;border-radius:2px;background:var(--g200)}
-.sp.a{background:var(--p)}.sp.d{background:var(--g)}
-.bp{width:100%;padding:14px;background:var(--p);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;margin-top:8px}
-.bp:disabled{background:var(--g400);cursor:not-allowed}
-.bs{width:100%;padding:12px;background:#fff;color:var(--p);border:1.5px solid var(--p);border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;margin-top:8px;display:none}
-.sm{background:var(--pb);border-radius:12px;padding:16px;margin-top:16px;display:none}
-.sm h3{font-size:14px;color:var(--p);margin-bottom:10px}
-.sr{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(107,45,139,.1);font-size:12px}
-.sr:last-child{border-bottom:none}
-.sk{color:var(--g600)}.sv{font-weight:600;color:var(--g800);text-align:right;max-width:60%}
-.ft{text-align:center;padding:20px;font-size:11px;color:var(--g400)}
-.sw{position:relative}
-.sx{width:100%;padding:12px 14px;border:1.5px solid var(--g200);border-radius:10px;font-size:14px;font-family:system-ui,sans-serif;color:var(--g800);background:#fff}
-.sx:focus{outline:none;border-color:var(--p)}
-.dd{position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid var(--g200);border-radius:10px;max-height:200px;overflow-y:auto;z-index:100;display:none;box-shadow:0 4px 12px rgba(0,0,0,.1)}
-.dx{padding:10px 14px;font-size:13px;cursor:pointer;border-bottom:1px solid var(--g100)}
-.dx:last-child{border-bottom:none}
-.dx:hover,.dx:active{background:var(--pb)}
-.nb{background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:10px 12px;font-size:11px;color:#92400E;margin-top:12px;line-height:1.4}
-.ca{text-align:center;color:var(--g400);font-size:10px;margin:2px 0 8px 0}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Registro de Visita Mayoreo - V6</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+            background: #f4f4f8;
+            min-height: 100vh;
+            color: #222;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, #6B2D8B 0%, #4a1d63 100%);
+            color: #fff;
+            padding: 28px 20px 22px;
+            text-align: center;
+            position: relative;
+        }
+        .header-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.18);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            padding: 3px 12px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .header h1 {
+            font-size: 1.35em;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .header p {
+            font-size: 0.82em;
+            opacity: 0.85;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 16px 14px 30px;
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px 18px;
+            margin-bottom: 14px;
+            border: 1px solid #e8e8ec;
+        }
+        .card-title {
+            font-size: 0.92em;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card-title .icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        .icon-purple { background: #f0e6f6; color: #6B2D8B; }
+        .icon-blue { background: #e6f0fa; color: #2563eb; }
+        .icon-green { background: #e6f6ec; color: #15803d; }
+        .icon-orange { background: #fef3e2; color: #d97706; }
+
+        /* ===== FORM FIELDS ===== */
+        .field { margin-bottom: 14px; }
+        .field:last-child { margin-bottom: 0; }
+        .field label {
+            display: block;
+            font-size: 0.78em;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        .field select,
+        .field input[type="text"] {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1.5px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.92em;
+            background: #fafafa;
+            color: #222;
+            -webkit-appearance: none;
+            appearance: none;
+            transition: border-color 0.15s ease;
+        }
+        .field select { background: #fafafa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 8L1 3h10z'/%3E%3C/svg%3E") no-repeat right 12px center; padding-right: 32px; }
+        .field select:focus,
+        .field input:focus {
+            outline: none;
+            border-color: #6B2D8B;
+            background: #fff;
+        }
+        .field .hint {
+            font-size: 0.72em;
+            color: #999;
+            margin-top: 3px;
+        }
+        .field .error-msg {
+            font-size: 0.72em;
+            color: #dc2626;
+            margin-top: 3px;
+            display: none;
+        }
+
+        /* ===== GPS SECTION ===== */
+        .gps-btn {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95em;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.15s ease;
+        }
+        .gps-btn:active { background: #1d4ed8; }
+        .gps-btn:disabled { background: #bbb; cursor: not-allowed; }
+
+        .gps-status {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 0.82em;
+            display: none;
+        }
+        .gps-status.success {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+        }
+        .gps-status.error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+        }
+        .gps-status .coords-display {
+            font-family: 'SF Mono', 'Cascadia Code', monospace;
+            font-weight: 700;
+            font-size: 1.05em;
+            color: #6B2D8B;
+            margin: 4px 0;
+        }
+        .gps-status .meta {
+            font-size: 0.9em;
+            color: #666;
+        }
+        .copy-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 8px;
+            padding: 5px 12px;
+            background: #fff;
+            border: 1px solid #6B2D8B;
+            color: #6B2D8B;
+            border-radius: 6px;
+            font-size: 0.82em;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* ===== CATEGORY PILLS ===== */
+        .cat-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .cat-grid input[type="radio"] { display: none; }
+        .cat-grid label {
+            display: inline-block;
+            padding: 8px 14px;
+            border: 1.5px solid #ddd;
+            border-radius: 20px;
+            font-size: 0.82em;
+            font-weight: 600;
+            color: #555;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-transform: uppercase;
+        }
+        .cat-grid input[type="radio"]:checked + label {
+            background: #6B2D8B;
+            color: #fff;
+            border-color: #6B2D8B;
+        }
+        .cat-grid label:hover { border-color: #6B2D8B; }
+
+        /* ===== MAIN BUTTON ===== */
+        .btn-iniciar {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #6B2D8B 0%, #8b3fb8 100%);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.05em;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 6px;
+            transition: opacity 0.15s ease;
+            letter-spacing: 0.02em;
+        }
+        .btn-iniciar:active { opacity: 0.85; }
+        .btn-iniciar:disabled { background: #ccc; cursor: not-allowed; }
+
+        /* ===== HISTORY ===== */
+        .history-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 0.82em;
+        }
+        .history-item:last-child { border-bottom: none; }
+        .history-item .h-time {
+            font-weight: 700;
+            color: #6B2D8B;
+        }
+        .history-item .h-cat {
+            display: inline-block;
+            background: #f0e6f6;
+            color: #6B2D8B;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-left: 4px;
+        }
+        .history-item .h-detail {
+            color: #666;
+            margin-top: 2px;
+        }
+        .no-history {
+            text-align: center;
+            color: #aaa;
+            font-size: 0.85em;
+            padding: 18px 0;
+        }
+
+        /* ===== STATUS BAR ===== */
+        .status-bar {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+        .status-step {
+            flex: 1;
+            height: 4px;
+            border-radius: 4px;
+            background: #e0e0e0;
+            transition: background 0.3s ease;
+        }
+        .status-step.active { background: #6B2D8B; }
+        .status-step.done { background: #15803d; }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            font-size: 0.72em;
+            color: #aaa;
+            padding: 10px 0 20px;
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1a1a2e;
+            color: #fff;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-size: 0.88em;
+            font-weight: 600;
+            z-index: 999;
+            opacity: 0;
+            transition: all 0.3s ease;
+            max-width: 90%;
+            text-align: center;
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
 </head>
 <body>
-<div class="hd"><h1>&#x1F4CD; Check-in WHS</h1><p>Registro de Visita &mdash; Trade Ejecuci&oacute;n</p></div>
-<div class="ct">
-<div class="si"><div class="sp a" id="s1"></div><div class="sp" id="s2"></div><div class="sp" id="s3"></div><div class="sp" id="s4"></div><div class="sp" id="s5"></div><div class="sp" id="s6"></div></div>
-<div class="sc"><div class="gs"><div class="gi w" id="gI"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div><div class="gf"><div class="gl w" id="gL">Obteniendo ubicaci&oacute;n...</div><div class="gd" id="gD">Esperando se&ntilde;al GPS</div></div></div></div>
-<div class="db"><div class="di"><div class="dl">Fecha</div><div class="dv" id="dF">--/--/----</div></div><div class="di"><div class="dl">Hora</div><div class="dv" id="dH">--:--</div></div><div class="di"><div class="dl">D&iacute;a</div><div class="dv" id="dD">---</div></div></div>
-<div class="st">&#x1F194; Identificaci&oacute;n</div>
-<div class="fg"><label class="fl">Regional * <span class="cn" id="rC"></span></label><select id="sR"><option value="">-- Selecciona Regional --</option></select></div>
-<div class="ca">&#x25BC;</div>
-<div class="fg"><label class="fl">L&iacute;der de Territorio * <span class="cn" id="lC"></span></label><select id="sL" disabled><option value="">-- Selecciona primero un Regional --</option></select></div>
-<div class="ca">&#x25BC;</div>
-<div class="fg"><label class="fl">Ruta MSM * <span class="cn" id="uC"></span></label><select id="sU" disabled><option value="">-- Selecciona primero un LT --</option></select></div>
-<div class="fg" style="margin-top:14px"><label class="fl">ID Mercaderista *</label><input type="text" id="iM" placeholder="Ingresa tu ID (ej: 70112998)" inputmode="numeric"></div>
-<div class="st" style="margin-top:20px">&#x1F3EA; Punto de Venta</div>
-<div class="fg"><label class="fl">Cliente * <span class="cn" id="cC"></span></label><div class="sw"><input type="text" class="sx" id="cS" placeholder="-- Selecciona primero una ruta --" autocomplete="off" disabled><div class="dd" id="cD"></div></div><input type="hidden" id="cV" value=""></div>
-<div class="ca">&#x25BC;</div>
-<div class="fg"><label class="fl">Sucursal * <span class="cn" id="xC"></span></label><select id="sX" disabled><option value="">-- Selecciona primero un cliente --</option></select></div>
-<div class="sm" id="smC"><h3>&#x1F4CB; Resumen de Check-in</h3><div class="sr"><span class="sk">Regional</span><span class="sv" id="zR">-</span></div><div class="sr"><span class="sk">L&iacute;der Territorio</span><span class="sv" id="zL">-</span></div><div class="sr"><span class="sk">Ruta</span><span class="sv" id="zU">-</span></div><div class="sr"><span class="sk">ID Mercaderista</span><span class="sv" id="zI">-</span></div><div class="sr"><span class="sk">Cliente</span><span class="sv" id="zC">-</span></div><div class="sr"><span class="sk">Sucursal</span><span class="sv" id="zX">-</span></div><div class="sr"><span class="sk">Ubicaci&oacute;n</span><span class="sv" id="zG">-</span></div><div class="sr"><span class="sk">Fecha/Hora</span><span class="sv" id="zF">-</span></div></div>
-<button class="bp" id="bC" disabled>&#x2705; Confirmar Check-in</button>
-<button class="bs" id="bF">&#x1F4DD; Ir al Formulario de Captura</button>
-<div class="nb"><strong>Nota:</strong> Aseg&uacute;rate de tener activado el GPS y permitir el acceso a la ubicaci&oacute;n.</div>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="header-badge">WHS Trade Ejecución</div>
+    <h1>Registro de Visita Mayoreo</h1>
+    <p>Auditoría de Categorías en PDV</p>
 </div>
-<div class="ft">WHS Trade Ejecuci&oacute;n &mdash; Check-in v3.0</div>
+
+<div class="container">
+
+    <!-- PROGRESS BAR -->
+    <div class="status-bar">
+        <div class="status-step" id="step1"></div>
+        <div class="status-step" id="step2"></div>
+        <div class="status-step" id="step3"></div>
+    </div>
+
+    <!-- ===== CARD 1: DATOS OPERATIVOS ===== -->
+    <div class="card">
+        <div class="card-title">
+            <span class="icon icon-purple">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            Paso 1: Datos Operativos
+        </div>
+
+        <div class="field">
+            <label>Regional</label>
+            <select id="regional">
+                <option value="">-- Selecciona Regional --</option>
+                <option value="Norte">Norte</option>
+                <option value="Sur">Sur</option>
+                <option value="Centro">Centro</option>
+                <option value="Occidente">Occidente</option>
+                <option value="Oriente">Oriente</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Líder de Territorio</label>
+            <select id="lider">
+                <option value="">-- Selecciona Líder de Territorio --</option>
+                <option value="Líder 1">Líder 1</option>
+                <option value="Líder 2">Líder 2</option>
+                <option value="Líder 3">Líder 3</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Ruta Asignada</label>
+            <select id="ruta">
+                <option value="">-- Selecciona Ruta Asignada --</option>
+                <option value="Ruta 1">Ruta 1</option>
+                <option value="Ruta 2">Ruta 2</option>
+                <option value="Ruta 3">Ruta 3</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>ID Mercaderista</label>
+            <input type="text" id="idMercaderista" placeholder="Ej: 12345678" maxlength="8" inputmode="numeric" pattern="[0-9]{8}">
+            <div class="hint">8 dígitos numéricos sin espacios ni símbolos</div>
+            <div class="error-msg" id="errId">Debe contener exactamente 8 dígitos numéricos</div>
+        </div>
+    </div>
+
+    <!-- ===== CARD 2: DATOS DEL PDV ===== -->
+    <div class="card">
+        <div class="card-title">
+            <span class="icon icon-blue">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </span>
+            Paso 2: Punto de Venta
+        </div>
+
+        <div class="field">
+            <label>Cliente / Cadena</label>
+            <select id="cliente">
+                <option value="">-- Selecciona Cliente --</option>
+                <option value="Walmart">Walmart</option>
+                <option value="Bodega Aurrera">Bodega Aurrera</option>
+                <option value="Sam's Club">Sam's Club</option>
+                <option value="Soriana">Soriana</option>
+                <option value="Chedraui">Chedraui</option>
+                <option value="La Comer">La Comer</option>
+                <option value="HEB">HEB</option>
+                <option value="OXXO">OXXO</option>
+                <option value="7-Eleven">7-Eleven</option>
+                <option value="Otro">Otro</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Sucursal</label>
+            <select id="sucursal">
+                <option value="">-- Selecciona Sucursal --</option>
+                <option value="Sucursal 1">Sucursal 1</option>
+                <option value="Sucursal 2">Sucursal 2</option>
+                <option value="Sucursal 3">Sucursal 3</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- ===== CARD 3: GPS ===== -->
+    <div class="card">
+        <div class="card-title">
+            <span class="icon icon-green">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            Paso 3: Ubicación GPS
+        </div>
+
+        <button class="gps-btn" id="btnGPS" onclick="obtenerCoordenadas()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Obtener mis coordenadas
+        </button>
+
+        <div class="gps-status" id="gpsStatus">
+            <div id="gpsContent"></div>
+        </div>
+    </div>
+
+    <!-- ===== CARD 4: CATEGORÍA ===== -->
+    <div class="card">
+        <div class="card-title">
+            <span class="icon icon-orange">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            </span>
+            Categoría a Auditar
+        </div>
+
+        <div class="cat-grid">
+            <input type="radio" name="categoria" id="cat1" value="GOMAS">
+            <label for="cat1">Gomas</label>
+
+            <input type="radio" name="categoria" id="cat2" value="PALETAS VERO">
+            <label for="cat2">Paletas Vero</label>
+
+            <input type="radio" name="categoria" id="cat3" value="MIXTOS">
+            <label for="cat3">Mixtos</label>
+
+            <input type="radio" name="categoria" id="cat4" value="DULCES MDLZ">
+            <label for="cat4">Dulces MDLZ</label>
+
+            <input type="radio" name="categoria" id="cat5" value="CHOCOLATE">
+            <label for="cat5">Chocolate</label>
+
+            <input type="radio" name="categoria" id="cat6" value="CHICLES">
+            <label for="cat6">Chicles</label>
+
+            <input type="radio" name="categoria" id="cat7" value="GALLETAS">
+            <label for="cat7">Galletas</label>
+        </div>
+    </div>
+
+    <!-- ===== BOTÓN INICIAR ===== -->
+    <button class="btn-iniciar" id="btnIniciar" onclick="iniciarAuditoria()">
+        🚀 Iniciar Auditoría
+    </button>
+
+    <!-- ===== HISTORIAL DEL DÍA ===== -->
+    <div class="card" style="margin-top: 14px;">
+        <div class="card-title">
+            <span class="icon icon-purple">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            Registros del día
+        </div>
+        <div id="historial">
+            <div class="no-history">Aún no hay registros hoy</div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        WHS Trade Ejecución &bull; Registro de Visita Mayoreo v6.0
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
 <script>
-var RL={"ALEJANDRO RAMÍREZ ROJAS": ["BERTA ALICIA HURTADO CALVILLO", "CARMEN CELINA SERRANO GARCÍA", "EDGARDO JAVIER SALCIDO SALCIDO", "JESUS JAVIER CAMPOS VARGAS", "LUIS MIGUEL MONTAÑEZ MONDRAGÓN", "MARÍA ALMA DELIA MENDEZ QUIROZ", "NORMA CECILIA BARBOSA AVIÑA", "RICARDO SANTOYO AGUILERA"], "DIEGO GARCIA": ["FRANCISCO CONTRERAS GOMEZ", "GUADALUPE MARIA CORAZON NAVARRETE", "JOSE LUIS SAUCEDO RIVERA", "LINO HUMBERTO FELIX CAMACHO", "MARCELA PAOLA MONTAÑA GANDARA", "OSEAS TORRES RAMÍREZ", "TRINIDAD ALONSO URIAS LUGO"], "HECTOR ADRIAN GUTIERREZ": ["NORA GRACIELA MATA ARVIZU", "RODOLFO HERNANDEZ ECHARTEA"], "IRVING GOMEZ": ["AGUSTIN CAMPA GARCÍA", "FRANCISCO MANUEL ARAUJO ARMENTA", "GRACIELA GUADALUPE GARCIA RUELAS", "MANUEL ANTONIO RIOS ORDUÑO", "MARTIN IGNACIO YANES ROCHA", "YUKARI MASUDA CHAVEZ"], "JESÚS ARMANDO GOMEZ": ["DAVID ESCOBAR CIRIACO", "ERIKA BERENICE ARMAS VEGA", "JOEL ISAAC GARCIA BENITEZ", "MARCELO IVAN ROMERO MARROQUIN", "NOEMI CABRERA ORTEGA", "VACANTE"], "MARGOT TARIFA": ["ARACELI VALDERRAMA ROBLEDO", "FERNANDO RUIZ TULE", "GUSTAVO DUEÑAS GODINEZ"], "URIEL SOLIS": ["ANGEL RODRIGUEZ", "GOMEZ LEON DEYSI FAVIOLA", "GUADALUPE CAB PUC", "MARCO ANTONIO JIMENEZ BASULTO", "PABLO PÉREZ GÓMEZ", "VACANTE"]};
-var LR={"AGUSTIN CAMPA GARCÍA": ["WBCN3", "WBCN4", "WBCN8"], "ANGEL RODRIGUEZ": ["WMER1", "WMER4", "WMER5", "WMER8"], "ARACELI VALDERRAMA ROBLEDO": ["WEMX1", "WEMX10", "WEMX12", "WEMX15", "WEMX16", "WEMX17", "WEMX18", "WEMX2", "WEMX28", "WEMX29", "WEMX3", "WEMX30", "WEMX33", "WEMX34", "WEMX35", "WEMX36", "WEMX37", "WEMX41", "WEMX42", "WEMX5", "WEMX6", "WEMX7", "WMICH1"], "BERTA ALICIA HURTADO CALVILLO": ["WGTO10", "WGTO12", "WGTO19", "WGTO2", "WGTO20", "WGTO3", "WGTO5", "WQRO1", "WQRO2", "WQRO3", "WQRO5", "WQRO7", "WQRO8"], "CARMEN CELINA SERRANO GARCÍA": ["WGDL8"], "DAVID ESCOBAR CIRIACO": ["WOAX1", "WOAX2", "WOAX3", "WOAX4", "WOAX5", "WOAX6"], "EDGARDO JAVIER SALCIDO SALCIDO": ["WNAY1", "WNAY2"], "ERIKA BERENICE ARMAS VEGA": ["WHGO1", "WHGO2", "WHGO3", "WHGO4", "WHGO5", "WHGO6", "WHGO7", "WHGO8", "WHGO9"], "FERNANDO RUIZ TULE": ["WCMX1", "WCMX10", "WCMX17", "WCMX24", "WCMX35", "WCMX38", "WCMX39", "WCMX43", "WCMX5", "WCMX6", "WEMX13", "WEMX14", "WEMX19", "WEMX20", "WEMX21", "WEMX22", "WEMX23", "WEMX25", "WEMX27", "WEMX31", "WEMX32", "WEMX38", "WEMX39", "WEMX40", "WEMX43", "WEMX44", "WEMX45", "WEMX46", "WEMX9"], "FRANCISCO CONTRERAS GOMEZ": ["WCHIH1"], "FRANCISCO MANUEL ARAUJO ARMENTA": ["WBCN7"], "GOMEZ LEON DEYSI FAVIOLA": ["WCHIA1", "WCHIA2", "WCHIA3", "WCHIA4", "WCHIA5", "WCHIA6", "WCHIA7", "WCHIA8"], "GRACIELA GUADALUPE GARCIA RUELAS": ["WBCN1", "WBCN2"], "GUADALUPE CAB PUC": ["WCAM1", "WMER2", "WMER6", "WMER7"], "GUADALUPE MARIA CORAZON NAVARRETE": ["WDUR2", "WZAC1", "WZAC2", "WZAC3", "WZAC4"], "GUSTAVO DUEÑAS GODINEZ": ["WCMX11", "WCMX12", "WCMX13", "WCMX14", "WCMX15", "WCMX16", "WCMX18", "WCMX19", "WCMX2", "WCMX20", "WCMX21", "WCMX22", "WCMX23", "WCMX25", "WCMX26", "WCMX27", "WCMX28", "WCMX29", "WCMX3", "WCMX30", "WCMX31", "WCMX32", "WCMX33", "WCMX34", "WCMX36", "WCMX37", "WCMX4", "WCMX40", "WCMX41", "WCMX7", "WCMX8", "WCMX9", "WEMX11", "WEMX24", "WEMX26", "WEMX4"], "JESUS JAVIER CAMPOS VARGAS": ["WGDL1", "WGDL10", "WGDL11", "WGDL12", "WGDL13", "WGDL14", "WGDL15", "WGDL16", "WGDL17", "WGDL18", "WGDL19", "WGDL2", "WGDL20", "WGDL21", "WGDL22", "WGDL3", "WGDL4", "WGDL5", "WGDL6", "WGDL7", "WGDL9"], "JOEL ISAAC GARCIA BENITEZ": ["WGRO1", "WMOR2", "WMOR6", "WMOR7", "WMOR9"], "JOSE LUIS SAUCEDO RIVERA": ["WCHIH2"], "LINO HUMBERTO FELIX CAMACHO": ["WSIN8"], "LUIS MIGUEL MONTAÑEZ MONDRAGÓN": ["WGTO11", "WMICH2", "WMICH4", "WMICH5", "WMICH6"], "MANUEL ANTONIO RIOS ORDUÑO": ["WSON4", "WSON6", "WSON7"], "MARCELA PAOLA MONTAÑA GANDARA": ["WCOA1"], "MARCELO IVAN ROMERO MARROQUIN": ["WPUE1", "WPUE10", "WPUE11", "WPUE12", "WPUE13", "WPUE14", "WPUE15", "WPUE16", "WPUE17", "WPUE18", "WPUE19", "WPUE2", "WPUE20", "WPUE21", "WPUE22", "WPUE23", "WPUE24", "WPUE25", "WPUE26", "WPUE27", "WPUE28", "WPUE29", "WPUE3", "WPUE30", "WPUE31", "WPUE32", "WPUE33", "WPUE4", "WPUE5", "WPUE6", "WPUE7", "WPUE8", "WPUE9"], "MARCO ANTONIO JIMENEZ BASULTO": ["WTAB10", "WVER11", "WVER12", "WVER13", "WVER21", "WVER22", "WVER7"], "MARTIN IGNACIO YANES ROCHA": ["WSON1", "WSON2", "WSON3"], "MARÍA ALMA DELIA MENDEZ QUIROZ": ["WSLP2", "WSLP4", "WSLP5"], "NOEMI CABRERA ORTEGA": ["WMOR1", "WMOR10", "WMOR3", "WMOR4", "WMOR5", "WMOR8"], "NORA GRACIELA MATA ARVIZU": ["WCOA2", "WMTY1", "WMTY10", "WMTY11", "WMTY12", "WMTY13", "WMTY14", "WMTY15", "WMTY16", "WMTY17", "WMTY2", "WMTY3", "WMTY4", "WMTY5", "WMTY6", "WMTY7", "WMTY8", "WMTY9", "WTAM4", "WTAM7", "WTAM8", "WTAM9"], "NORMA CECILIA BARBOSA AVIÑA": ["WGTO1", "WGTO13", "WGTO14", "WGTO16", "WGTO17", "WGTO18", "WGTO21", "WGTO4", "WGTO6", "WGTO7", "WGTO8", "WGTO9"], "OSEAS TORRES RAMÍREZ": ["WSIN10", "WSIN2", "WSIN3", "WSIN4", "WSIN5", "WSIN6", "WSIN9"], "PABLO PÉREZ GÓMEZ": ["WTAB1", "WTAB4", "WTAB7"], "RICARDO SANTOYO AGUILERA": ["WAGS1", "WAGS2", "WAGS3", "WAGS4", "WAGS5"], "RODOLFO HERNANDEZ ECHARTEA": ["WTAM10", "WTAM5"], "TRINIDAD ALONSO URIAS LUGO": ["WSIN1", "WSIN11", "WSIN7"], "VACANTE": ["WCAN1", "WVER1", "WVER10", "WVER2", "WVER3", "WVER4", "WVER5", "WVER6", "WVER8", "WVER9"], "YUKARI MASUDA CHAVEZ": ["WBCN5", "WBCN6"]};
-var RC={"WAGS1": {"ADRIANA GUADALUPE MUÃ'OZ CAMPOS": ["JAMM HACIENDAS"], "DULCERIA ATILANO": ["CEREZA HACIENDA", "LA CEREZA HUERTAS"], "GRUPO DULCERO ABOYTES": ["SUC AV DE LOS MAESTROS"]}, "WAGS2": {"DULCERIA ATILANO": ["SUC CEREZA MATRIZ"]}, "WAGS3": {"ADRIANA GUADALUPE MUÃ'OZ CAMPOS": ["JAMM MATRIZ", "SUC. ARNULFO", "SUC.TRIGO"], "DULCERIA ATILANO": ["SUC CEREZA MATRIZ"]}, "WAGS4": {"GRUPO DULCERO ABOYTES": ["AGROPECUARIA"]}, "WAGS5": {"DULCERIA ATILANO": ["CEREZA RODOLFO LANDEROS", "LA CEREZA JESUS MARIA", "LA CEREZA VILLAS"], "GRUPO DULCERO ABOYTES": ["ABOYTES CENTRO"]}, "WBCN1": {"ADOLFO MORA GUZMAN": ["SOLER"], "ANTONIO ESPINOZA ROJAS": ["CANASTA SOLER"], "DULCERIA LA TAPATIA": ["MEGADULCES SOLER"]}, "WBCN2": {"ANTONIO ESPINOZA ROJAS": ["SUC. LIBERTAD"], "DULCERIA LA TAPATIA": ["MEGADULCES CENTRO", "MEGADULCES RIO"]}, "WBCN3": {"DULCERIA LA TAPATIA": ["MEGADULCES MESA", "MEGADULCES VIA RAPIDA"]}, "WBCN4": {"DULCERIA LA TAPATIA": ["MEGADULCES VIA RAPIDA"]}, "WBCN5": {"ADOLFO MORA GUZMAN": ["SANTA FE"], "DULCERIA LA TAPATIA": ["MEGADULCES ROSARITO", "MEGADULCES SANTA FE"]}, "WBCN6": {"AYLIN ESPINOZA DIAZ": ["CANASTA SENDERO"], "DULCELANDIA UN MUNDO DE DULCES": ["DULCELANDIA EL MOLINO", "DULCELANDIA MATRIZ"], "DULCERIA LA TAPATIA": ["MEGADULCES MATAMOROS"]}, "WBCN7": {"CASA AYALA DEL NOROESTE": ["DULCICENTRO"], "DISTRIBUIDORA DE DULCES PALACO": ["TRES CHICAS PALACO"], "MARIA DEL CARMEN MORALES GUTIERREZ": ["KARMELITAS"], "MAYOREO DE DULCES MEXICANA": ["MEXICALI"]}, "WBCN8": {"AYLIN ESPINOZA DIAZ": ["CANASTA CUCAPAH", "CANASTA VILLAFONTANA"], "DULCERIA LA TAPATIA": ["MEGADULCES EL DORADO"], "DULSETAM S DE RL DE CV": ["TAMARINDO ABASTOS 1"]}, "WCAM1": {"ABARROTES BAQUEIRO CACERES": ["Matriz"], "CASA SANTOS LUGO": ["CASA SANTOS LUGO CAMPECHE"], "SUPER CAMPECHE": ["SUPER CAMPECHE"]}, "WCAN1": {"SURTIDORA DE DULCES ROJO": ["DULCERIA ROJO LÓPEZ PORTILLO", "DULCERIA ROJO MERCADO 23"]}, "WCHIA1": {"ALESUR": ["ALESUR CENTRAL DE ABASTO"]}, "WCHIA2": {"SERVICIO COMERCIAL GARIS": ["TUXTLA GUTIERREZ"]}, "WCHIA3": {"ABARROTES UNIDOS DE CHIAPAS": ["EL TIGRE PINOS", "EL TIGRE TIVOLI"], "NORA DEL CARMEN PENAGOZ AVENDAÑO": ["EJE VIAL 2", "LA QUINTA", "MERPO SUR"]}, "WCHIA4": {"ABARROTES LOO": ["ABARROTES LOO 2", "ABARROTES LOO 3", "ABARROTES LOO 6", "ABARROTES LOO 8va", "ABARROTES LOO CASH & CARRY"]}, "WCHIA5": {"ABARROTES SAN LUIS": ["ABARROTES SAN LUIS BOULEVAR", "DULCERÍA SAN LUIS"]}, "WCHIA6": {"ABARROTES SAN LUIS": ["ABARROTES SAN LUIS PERIFERICO"]}, "WCHIA7": {"ABARROTES HERNANDEZ": ["HIPER ABARROTES HERNANDEZ"], "ABARROTES LOO": ["ABARROTES LOO 5"], "ABARROTES MAFER": ["ABARROTES MAFER SUCHIATE"], "REGULO FLORES": ["REGULO FLORES LA CENTRAL"], "SERVICIO COMERCIAL GARIS": ["TAPACHULA"]}, "WCHIA8": {"REGULO FLORES": ["ABARROTES LA CENTRAL ARRIAGA 2", "ABARROTES LA CENTRAL ARRIAGA 3", "ABARROTES LA CENTRAL ARRIAGA 4"]}, "WCHIH1": {"DULCERIA ABASTOS DE CHIHUAHUA": ["ABASTOS NORTE", "ABASTOS SUR"]}, "WCHIH2": {"EL REMO LOCO DULCERIA": ["DULCERÍA EL REMOLINO"], "LA ECONOMICA DE ABASTOS": ["CENTRAL DE ABASTOS 1", "CENTRAL DE ABASTOS 2", "CENTRO"]}, "WCMX1": {"GRUPO DULCERO CANDY CAMI": ["CENTENARIO"]}, "WCMX10": {"DULCES EL DESCUENTO": ["DULCES BALU PEÑON"]}, "WCMX11": {"MAYORISTA DE DULCES": ["HS SUCURSAL D-50 IZTAPALAPA"]}, "WCMX12": {"GRUPO DULCERO CANDY CAMI": ["MERCED CHICA"]}, "WCMX13": {"GRUPO DULCERO CANDY CAMI": ["CANDY CAMI MATRIZ MERCED"]}, "WCMX14": {"MAYORISTA DE DULCES": ["HS SUCURSAL D-50 IZTAPALAPA"]}, "WCMX15": {"MAYORISTA DE DULCES": ["HS SUCURSAL D-50 IZTAPALAPA"]}, "WCMX16": {"COMERCIALIZADORA LA HOJUELA": ["CEDA E-23"], "DISTRIBUIDORA DE ALIMENTOS ISAGA": ["DISTRIBUIDORA DE ALIMENTOS ISAGA"], "MAYORISTA DE DULCES": ["HS SUCURSAL H-56 IZTAPALAPA"]}, "WCMX17": {"DULCES EL DESCUENTO": ["DULCES BALU 2 SUC AV CHIMALHUACAN"]}, "WCMX18": {"DULCES Y CIGARROS DULCE MARIA": ["MIXCOAC"]}, "WCMX19": {"MAYORISTA DE DULCES": ["HS SUCURSAL E-17"]}, "WCMX2": {"GRUPO DULCERO CANDY CAMI": ["CANDY CAMI MATRIZ MERCED"]}, "WCMX20": {"DULCES Y CIGARROS DULCE MARIA": ["MOSQUETA"]}, "WCMX21": {"DULCES Y CIGARROS DULCE MARIA": ["MERCED", "TEPEYAC"]}, "WCMX22": {"DULCES Y CIGARROS DULCE MARIA": ["TACUBA 2 MEDITERRÁNEO"]}, "WCMX23": {"SERVICIO COMERCIAL GARIS": ["F2"]}, "WCMX24": {"MAYORISTA DE DULCES": ["HS SUCURSAL TLALNEPANTLA"]}, "WCMX25": {"CENTRAL CONFITERA": ["CENTRAL CONFITERA E-F"]}, "WCMX26": {"DULCERIA EL COMPETIDOR": ["DULCERIA EL COMPETIDOR"]}, "WCMX27": {"DULCERIAS EL TIGRITO": ["MERCED"]}, "WCMX28": {"DULCERIAS DON GOLOSO": ["DON GOLOSO"]}, "WCMX29": {"DULCES Y CIGARROS DULCE MARIA": ["MOSQUETA"]}, "WCMX3": {"GRUPO DULCERO CANDY CAMI": ["CANDY CAMI MATRIZ MERCED", "CARAID MERCED 1 Gral Anaya", "CARAID MERCED 2 San Ciprian"]}, "WCMX30": {"CENTRAL CONFITERA": ["CENTRAL CONFITERA D-90"]}, "WCMX31": {"MAYORISTA DE DULCES": ["HS SUCURSAL H-56 IZTAPALAPA"]}, "WCMX32": {"SERVICIO COMERCIAL GARIS": ["F2"]}, "WCMX33": {"IMPULSORA SAHUAYO": ["CEDA F26"], "SERVICIO COMERCIAL GARIS": ["F2"]}, "WCMX34": {"GRUPO DULCERO CANDY CAMI": ["CANDY CAMI MATRIZ MERCED"]}, "WCMX35": {"COMERCIALIZADORA GRUPO SCORPION": ["TOLTECAS"], "EL MAGO DISTRIBUIDORA DE MATERIAS": ["TLANEPANTLA"], "LA NUEVA MERCED": ["DULCERIA TOMY", "PRODYM ATIZAPAN"]}, "WCMX36": {"DULCES Y CIGARROS DULCE MARIA": ["TACUBAYA"]}, "WCMX37": {"DULCES Y CIGARROS DULCE MARIA": ["TLALPAN"]}, "WCMX38": {"GRUPO DULCERO CANDY CAMI": ["TOLTECAS"]}, "WCMX39": {"ABARROTERA FUENTES": ["FUENTES AZTECA"], "COMERCIALIZADORA GRUPO SCORPION": ["SCORPION TECAMAC", "VIA MORELOS"]}, "WCMX4": {"CENTRAL CONFITERA": ["CENTRAL CONFITERA H-80"]}, "WCMX40": {"DULCES Y CIGARROS DULCE MARIA": ["PANTACO - CEDIS"]}, "WCMX41": {"GRUPO DULCERO CANDY CAMI": ["CANDY CAMI MATRIZ MERCED"]}, "WCMX43": {"DULCES Y CIGARROS DULCE MARIA": ["NEZA"]}, "WCMX5": {"MAYORISTA DE DULCES": ["HS SUCURSAL TLALNEPANTLA"]}, "WCMX6": {"GRUPO DULCERO CANDY CAMI": ["TOLTECAS"]}, "WCMX7": {"CENTRAL CONFITERA": ["CENTRAL CONFITERA G-H", "CENTRAL CONFITERA G-H GALLETERO"]}, "WCMX8": {"MAYORISTA DE DULCES": ["HS SUCURSAL CHALCO"]}, "WCMX9": {"DULCES Y CIGARROS DULCE MARIA": ["TACUBA 1"]}, "WCOA1": {"AYALA AMAYA": ["AYALA AMAYA COMERCIAL"], "CARLOS GUSTAVO VALDEZ PEREZ": ["CARLOS GUSTAVO VALDEZ PEREZ", "CHAVITA BODEGA MERCADO ABASTOS GOMEZ", "ZONA CENTRO GOMEZ"], "CELIA RIVAS MARTINEZ": ["CHAMOYIN 1", "CHAMOYIN 2"], "MARIA LUISA DUARTE SALAZAR": ["DUARSA 1", "DUARSA 2"]}, "WCOA2": {"CENTRAL DE DULCES DE MONCLOVA": ["FRONTERA", "MATRIZ", "PAPE"]}, "WDUR2": {"DISTRIBUCIONES INTERNACIONAL DIGO": ["DIGO", "DIGO BETY"]}, "WEMX1": {"SERVICIO COMERCIAL GARIS": ["NAVE D"]}, "WEMX10": {"SERVICIO COMERCIAL GARIS": ["LERMA"]}, "WEMX11": {"DULCERIA EL COMPETIDOR": ["DULCERIA EL COMPETIDOR"]}, "WEMX12": {"SERVICIO COMERCIAL GARIS": ["SAN JERÓNIMO", "TOLLOCAN"]}, "WEMX13": {"DULCES EL DESCUENTO": ["DULCES BALU 3 SAN VICENTE CHICOLOAPAN"]}, "WEMX14": {"CORPORATIVO ARTDANY": ["MATRIZ"], "SERVICIO COMERCIAL GARIS": ["COACALCO", "TULTEPEC"]}, "WEMX15": {"SERVICIO COMERCIAL GARIS": ["CENTRO DE DISTRIBUCIÓN"]}, "WEMX16": {"SERVICIO COMERCIAL GARIS": ["EL PUENTE"]}, "WEMX17": {"SERVICIO COMERCIAL GARIS": ["INDEPENDENCIA"]}, "WEMX18": {"SERVICIO COMERCIAL GARIS": ["METEPEC"]}, "WEMX19": {"SERVICIO COMERCIAL GARIS": ["ECATEPEC"]}, "WEMX2": {"SERVICIO COMERCIAL GARIS": ["NAVE D"]}, "WEMX20": {"MAYORISTA DE DULCES": ["HS SUCURSAL ECATEPEC"]}, "WEMX21": {"GRUPO DULCERO CANDY CAMI": ["TOLTECAS"]}, "WEMX22": {"MAYORISTA DE DULCES": ["HS SUCURSAL ECATEPEC"]}, "WEMX23": {"CORPORATIVO ARTDANY": ["DULCERIA LA ESPECIAL"], "LA NUEVA MERCED": ["LA NUEVA MERCED TLANEPANTLA"]}, "WEMX24": {"DULCES Y CIGARROS DULCE MARIA": ["ZARAGOZA"], "EL MAGO DISTRIBUIDORA DE MATERIAS": ["MAGO NEZA", "MAGO VALLE DE CHALCO", "ZARAGOZA"]}, "WEMX25": {"GRUPO DULCERO CANDY CAMI": ["CANDY CAMI ECATEPEC", "CARAID ECATEPEC"]}, "WEMX26": {"DULCES EL DESCUENTO": ["BALU CHALCO"], "GRUPO DULCERO CANDY CAMI": ["SUC CHALCO"]}, "WEMX27": {"DULCES EL DESCUENTO": ["TEXCOCO"], "EL MAGO DISTRIBUIDORA DE MATERIAS": ["CHICOLOAPAN"]}, "WEMX28": {"SERVICIO COMERCIAL GARIS": ["METEPEC"]}, "WEMX29": {"SERVICIO COMERCIAL GARIS": ["LA LUNA"]}, "WEMX3": {"SERVICIO COMERCIAL GARIS": ["5 DE MAYO", "ALMOLOYA"]}, "WEMX30": {"SERVICIO COMERCIAL GARIS": ["ALTAMIRANO", "LERDO"]}, "WEMX31": {"MAYORISTA DE DULCES": ["HS EXPRESS ECATEPEC", "HS SUCURSAAL GALLETERA"]}, "WEMX32": {"LORENA GALARZA YAÃ'EZ": ["LORENA GALARZA"], "MIRIAM MEDINA HERNANDEZ": ["MIRIAM MEDINA"]}, "WEMX33": {"SERVICIO COMERCIAL GARIS": ["SAN ANTONIO LA ISLA (LA JOYA)"]}, "WEMX34": {"SERVICIO COMERCIAL GARIS": ["LÓPEZ PORTILLO"]}, "WEMX35": {"SERVICIO COMERCIAL GARIS": ["LÓPEZ PORTILLO"]}, "WEMX36": {"SERVICIO COMERCIAL GARIS": ["NAVE D"]}, "WEMX37": {"SERVICIO COMERCIAL GARIS": ["ATLACOMULCO", "IXTLAHUACA"]}, "WEMX38": {"LA NUEVA MERCED": ["LA NUEVA MERCED ATIZAPAN", "LA NUEVA MERCED SUCURSAL 2"]}, "WEMX39": {"DULCES Y CIGARROS DULCE MARIA": ["LAS ARMAS", "NAUCALPAN"]}, "WEMX4": {"MAYORISTA DE DULCES": ["HS SUCURSAL E-17"]}, "WEMX40": {"GRUPO DULCERO CANDY CAMI": ["CANDY CAMI ECATEPEC"]}, "WEMX41": {"SERVICIO COMERCIAL GARIS": ["METEPEC"]}, "WEMX42": {"SERVICIO COMERCIAL GARIS": ["HERIBERTO ENRIQUEZ"]}, "WEMX43": {"SERVICIO COMERCIAL GARIS": ["ECATEPEC"]}, "WEMX44": {"LA NUEVA MERCED": ["LA ABEJA REYNA NICOLAS ROMERO", "SUPERDULCE ATIZAPAN"]}, "WEMX45": {"GRUPO DULCERO CANDY CAMI": ["CARAID ECATEPEC"]}, "WEMX46": {"MAYORISTA DE DULCES": ["HS SUCURSAL ECATEPEC"]}, "WEMX5": {"SERVICIO COMERCIAL GARIS": ["LOCALES COMERCIALES 1", "LOCALES COMERCIALES 2", "LOMBARDO TOLEDANO"]}, "WEMX6": {"SERVICIO COMERCIAL GARIS": ["ESTADO DE MÉXICO", "SAN MATEO ATENCO"]}, "WEMX7": {"SERVICIO COMERCIAL GARIS": ["TENANCINGO 1", "TENANCINGO 2 INSURGENTES"]}, "WEMX9": {"DULCES EL DESCUENTO": ["DULCES BALU 1 LOPEZ MATEOS"]}, "WGDL1": {"SUPER MERCADOS DE ZAPOPAN": ["CAMPO REAL", "NUEVO MEXICO", "SANTA LUCIA", "TUZANIA 1", "TUZANIA 2"]}, "WGDL10": {"INTEGRADORA CREATIVA COMERCIAL": ["DULCERIA VIRGO GUADALAJARA"]}, "WGDL11": {"COMERCIALIZADORA DULCERA DE ABASTOS": ["ABASTOS"]}, "WGDL12": {"DISTRIBUIDORA DULCERA EL PATRON": ["DULCERIA EL PATRON"]}, "WGDL13": {"DEPOSITO LA BODEGA": ["DEPOSITO LA BODEGA"]}, "WGDL14": {"INTEGRADORA CREATIVA COMERCIAL": ["DULCERIA VIRGO GUADALAJARA"]}, "WGDL15": {"ARTURO YOSHIRO NAGOYA TERAMOTO": ["JALISCO 2"], "SUPER MERCADOS DE ZAPOPAN": ["8 DE JULIO", "ECHEVERRIA"]}, "WGDL16": {"SUPER MERCADOS DE ZAPOPAN": ["LA MAGDALENA", "MOLINOS", "TESISTAN", "VISTA NORTE"]}, "WGDL17": {"INTEGRADORA CREATIVA COMERCIAL": ["CEDIS VIRGO GUADALAJARA"]}, "WGDL18": {"ARTURO YOSHIRO NAGOYA TERAMOTO": ["JALISCO 1"]}, "WGDL19": {"KARLA FLORES FRAUSTO": ["MATRIZ"]}, "WGDL2": {"DISTRIBUIDORA DULCERA EL PATRON": ["DULCERIA EL PATRON"]}, "WGDL20": {"SUPER MERCADOS DE ZAPOPAN": ["DULCERIA 1", "DULCERIA 2", "MATRIZ", "MERCADO"]}, "WGDL21": {"DISTRIBUIDORA DULCERA EL PATRON": ["DULCERIA EL PATRON"]}, "WGDL22": {"MEDIMEX": ["SUC NUEZ"], "PRODUCTOS DE CONSUMO Z": ["SUC. AV. DEL MERCADO", "SUC. CHICALOTE", "SUC. NUEZ 1", "SUC. NUEZ 2"]}, "WGDL3": {"DISTRIBUIDORA DONA BLANCA": ["DISTRIBUIDORA DOÑA BLANCA"]}, "WGDL4": {"DULCERIA DE LOS ALTOS": ["SUC COLON", "SUC MATRIZ"]}, "WGDL5": {"ABARROTERA DEL DUERO": ["LAGUNITAS MENUDEO", "LAGUNITAS MINELLI"]}, "WGDL6": {"SUPER MERCADOS DE ZAPOPAN": ["CANTAROS", "FRESNOS", "REAL DEL SOL", "SANTA FE"]}, "WGDL7": {"DULCERIA YAHUALICA": ["MATRIZ"]}, "WGDL8": {"JECOR": ["ALBERTO CARDENAS", "MARCO GORDOA", "TIANGUIS", "TURCIO"]}, "WGDL9": {"SUPER MERCADOS DE ZAPOPAN": ["AGUA FRIA", "ARROYO HONDO", "CENTINELA", "MAYOREO", "VALDEPEÑAS"]}, "WGRO1": {"DULCERIA SAN ANTONIO DE": ["DULCERIA SAN ANTONIO"]}, "WGTO1": {"D DULC BAJIO HNOS VAZQUEZ": ["VAZQUEZ ESCOBEDO", "VAZQUEZ VALTIERRA"], "DULCERIAS GABY": ["GABY SION"]}, "WGTO10": {"D DULC BAJIO HNOS VAZQUEZ": ["VAZQUEZ COLON"], "DIST DE DULCES IFAMI": ["MARY ANN MATRIZ"]}, "WGTO11": {"LUIS FRANCISCO LOPEZ GUTIERREZ": ["MARIANO JIMENEZ", "PADRE HIDALGO", "PINO SUAREZ"], "MA DE LA PAZ CANALES LARA": ["MA DE LA PAZ CANALES LARA"]}, "WGTO12": {"SERVICIO COMERCIAL GARIS": ["CELAYA"]}, "WGTO13": {"D DULC BAJIO HNOS VAZQUEZ": ["ALONDIDA", "PUEBLO DE ROCHA", "PUENTE MALBORO", "TERESAS"]}, "WGTO14": {"CORPORATIVO DULCERO DEL CENTRO": ["DENNY LEON ABASTOS"], "D DULC BAJIO HNOS VAZQUEZ": ["VAZQUEZ ABASTOS 2"], "DULCERIA LA ABEJITA": ["ABEJA"]}, "WGTO16": {"D DULC BAJIO HNOS VAZQUEZ": ["VAZQUEZ BOLIVIA"]}, "WGTO17": {"D DULC BAJIO HNOS VAZQUEZ": ["MIGUEL ALEMAN 2", "VAZQUEZ ABARROTERA"], "DULCERIAS GABY": ["GABY 2", "GABY 4"]}, "WGTO18": {"D DULC BAJIO HNOS VAZQUEZ": ["VAZQUEZ LEON 1", "VAZQUEZ MARAVILLA", "VAZQUEZ VILLAS 1", "VAZQUEZ VILLAS 2"]}, "WGTO19": {"DESARROLLO COMERCIAL ABARROTERO": ["CONSTITUYENTES"]}, "WGTO2": {"DESARROLLO COMERCIAL ABARROTERO": ["IRAPUATO"]}, "WGTO20": {"DESARROLLO COMERCIAL ABARROTERO": ["EJE NORPONIENTE"]}, "WGTO21": {"D DULC BAJIO HNOS VAZQUEZ": ["VAZQUEZ ABASTOS 3"], "DULCERIAS GABY": ["GABY CENTRAL DE ABASTOS"], "M. DE JESUS DURAN MEZA": ["DULCERIA BOMBON"]}, "WGTO3": {"CORPORATIVO DULCERO DEL CENTRO": ["DENNY COLON", "DENNY JACARANDAS", "DENNY OAXACA"]}, "WGTO4": {"D DULC BAJIO HNOS VAZQUEZ": ["VAZQUEZ BOLIVIA"]}, "WGTO5": {"CORPORATIVO DULCERO DEL CENTRO": ["DENNY ABASTOS 2", "DENNY ABASTOS 3"]}, "WGTO6": {"D DULC BAJIO HNOS VAZQUEZ": ["LAS TROJES", "VAZQUEZ JOYAS", "VAZQUEZ SAN FRANCISCO", "VAZQUEZ SAN FRANCISCO 2"], "DULCES Y CHOCOLATES AZTECA": ["AZTECA VALTIERRA"], "HERNANDO FABIAN CARRANZA FRANCO": ["PAYASO 1", "PAYASO 2", "PAYASO SAN FRANCISCO", "PRODULCE CENTRO", "VAZQUEZ 21 DE MARZO"]}, "WGTO7": {"CORPORATIVO DULCERO DEL CENTRO": ["DENNY LOPEZ MATEOS"], "D DULC BAJIO HNOS VAZQUEZ": ["LA CIMA", "MIGUEL ALEMAN 1", "VAZQUEZ BELISARIO"]}, "WGTO8": {"D DULC BAJIO HNOS VAZQUEZ": ["CALLEJON", "VAZQUEZ 10 DE MAYO", "VAZQUEZ DELTA", "VAZQUEZ ORTEGA"], "HERNANDO FABIAN CARRANZA FRANCO": ["PAYASO DELTA"]}, "WGTO9": {"D DULC BAJIO HNOS VAZQUEZ": ["HIDALGO", "JOYAS 2", "PRESITAS", "VAZQUEZ SAN JUAN BOSCO"], "DULCERIAS GABY": ["GABY DELTA"], "HERNANDO FABIAN CARRANZA FRANCO": ["PRODULCE SAN JUAN BOSCO"]}, "WHGO1": {"GRUPO CRAVIOTO DISTRIBUCIONES": ["CRAVIOTO PLAZA PACHUCA BASE 9"]}, "WHGO2": {"IMPERIO DISTRIBUCIONES": ["IMPERIO suc matriz"]}, "WHGO3": {"GRUPO CRAVIOTO DISTRIBUCIONES": ["CRAVIOTO CENTRAL TULANCINGO BASE 4", "CRAVIOTO CENTRO 21 DE MARZO BASE 3", "CRAVIOTO TULANCINGO DORIA BASE 6"]}, "WHGO4": {"GRUPO CRAVIOTO DISTRIBUCIONES": ["CRAVIOTO CUAUTEPEC BASE 10", "CRAVIOTO HUAHUCHINANGO BASE 7"]}, "WHGO5": {"GRUPO CRAVIOTO DISTRIBUCIONES": ["CRAVIOTO PLAZA PACHUCA BASE 9"]}, "WHGO6": {"GRUPO DULCERO CANDY CAMI": ["TULANCINGO"]}, "WHGO7": {"GRUPO DULCERO CANDY CAMI": ["TULANCINGO"]}, "WHGO8": {"GRUPO CRAVIOTO DISTRIBUCIONES": ["CRAVIOTO CENTRAL TULANCINGO BASE 4"]}, "WHGO9": {"DISTRIBUIDORA DE DULCES EL PELON": ["SUCURSAL CENTRAL DE ABASTOS MATRIZ"], "GRUPO CRAVIOTO DISTRIBUCIONES": ["CRAVIOTO CENTRAL PACHUCA BASE 5", "CRAVIOTO CENTRO PACHUCA BASE 8"]}, "WMER1": {"CASA SANTOS LUGO": ["SANTOS LUGO COCOS"], "COMPANIA MAYORISTA DE ABARROTES": ["Surticoma La Plancha"], "EDWIN GABRIEL DZUL LOPEZ": ["CASA LOPEZ"]}, "WMER2": {"CASA SANTOS LUGO": ["SANTOS LUGO JUAN PABLO", "SANTOS LUGO PORTALES", "SANTOS LUGO UMAN"]}, "WMER4": {"CASA SANTOS LUGO": ["SANTOS LUGO QUETZALCOATL"], "COMPANIA MAYORISTA DE ABARROTES": ["SURTICOMA MACROPLAZA"], "MARCO ANTONIO DUARTE ORTIZ": ["DULCERÍA TONY"]}, "WMER5": {"BAZAR DEL DULCERO": ["BAZAR DEL DULCERO ALAMEDA"], "CASA SANTOS LUGO": ["SANTOS LUGO SUR EMILIANO ZAPATA"], "JOSELI ZACARIAS LARA Y LARA": ["DULCERÍA KEVIN"]}, "WMER6": {"COMPANIA MAYORISTA DE ABARROTES": ["SURTICOMA CENTRAL DE ABASTO"], "MANUEL JESUS ESCALANTE FUENTES": ["DULCERÍA ESCALANTE"]}, "WMER7": {"CASA SANTOS LUGO": ["CASA SANTOS LUGO CHENKU", "SANTOS LUGO CAUCEL"]}, "WMER8": {"BAZAR DEL DULCERO": ["BAZAR DEL DULCERO KIOSKOS"], "CASA SANTOS LUGO": ["SANTOS LUGO KANASIN"], "PROVEEDORA DEL PANADERO": ["DUNOSUSA AMALIA 1"]}, "WMICH1": {"SERVICIO COMERCIAL GARIS": ["ZITÁCUARO", "ZITÁCUARO MOLINOS"]}, "WMICH2": {"ABARROTERA DEL DUERO": ["MERZA ABASTOS CANINDO", "MERZA AGRO ABASTOS"], "LUIS FRANCISCO LOPEZ GUTIERREZ": ["MEGA DULCESCANINDO"], "TODO DE DULCE": ["CANINDO"]}, "WMICH4": {"ABARROTERA DEL DUERO": ["MERZA VALZEN"], "TODO DE DULCE": ["GABY ABASTOS ZAMORA", "GABY MAYOREO"]}, "WMICH5": {"ABARROTERA DEL DUERO": ["MERZA ABASTOS", "MERZA BUCARELI", "MERZA LA SALLE", "MERZA MICHOACAN", "MERZA PLAN DE AYALA", "MERZA SIERVO DE LA NACION", "MERZA TIJERAS"], "LUIS FRANCISCO LOPEZ GUTIERREZ": ["FCO I MADERO", "SUC CENTRAL DE ABASTOS"]}, "WMICH6": {"LUIS FRANCISCO LOPEZ GUTIERREZ": ["SUC CENTRAL DE ABASTOS"]}, "WMOR1": {"ABARROTERA FUENTES": ["FUENTES NAVE D CUAUTLA"]}, "WMOR10": {"SERVICIO COMERCIAL GARIS": ["CUAUTLA"]}, "WMOR2": {"DISTRIBUIDULCES": ["DISTRIBUIDULCES TEJALPA MATRIZ"]}, "WMOR3": {"ABARROTERA SAN ANTONIO": ["ABARROTERA SAN ANTONIO CENTRO CUAUTLA", "ABARROTERA SAN ANTONIO MIXTECA CUAUTLA"]}, "WMOR4": {"ABARROTERA SAN ANTONIO": ["ABARROTERA SAN ANTONIO CENTRO CUAUTLA", "ABARROTERA SAN ANTONIO MIXTECA CUAUTLA"]}, "WMOR5": {"ABARROTERA SAN ANTONIO": ["ABARROTERA SAN ANTONIO MATRIZ CUAUTLA"]}, "WMOR6": {"DISTRIBUIDULCES": ["DISTRIBUIDULCES TEJALPA MATRIZ"]}, "WMOR7": {"ABARROTERA FUENTES": ["FUENTES GUALUPITA"], "DISTRIBUIDULCES": ["DISTRIBUIDULCES TEMIXCO"]}, "WMOR8": {"ABARROTERA FUENTES": ["FUENTES NAVE D CUAUTLA"]}, "WMOR9": {"DISTRIBUIDULCES": ["DISTRIBUIDULCES TEJALPA MATRIZ"]}, "WMTY1": {"DISTRIBUIDORA DE DULCES DEL NORTE": ["GUTIERREZ BOD. 97 MERCADO DE ABASTOS GUADALUPE"]}, "WMTY10": {"UNION PARA COMPRAS COM DET": ["UNION PARA COMPRAS DE COMERCIANTES"]}, "WMTY11": {"HORACIO FERNANDEZ YESAKI": ["MACRODULCERIA"]}, "WMTY12": {"PROVEEDORA DE DULCERIAS": ["JUAN MENDEZ"]}, "WMTY13": {"DISTRIBUIDORA DE DULCES DEL NORTE": ["GUTIERREZ SOLIDARIDAD"], "DISTRIBUIDORA DE DULCES UGARTE": ["SOLIDARIDAD"], "MAYOREO DE ABARROTES JM": ["SOLIDARIDAD"]}, "WMTY14": {"DISTRIBUIDORA DE DULCES DEL NORTE": ["GUTIERREZ BOD. 97 MERCADO DE ABASTOS GUADALUPE"]}, "WMTY15": {"DISTRIBUIDORA DE DULCES DEL NORTE": ["GUTIERREZ ESPINOSA", "GUTIERREZ RUPERTO MARTINEZ"]}, "WMTY16": {"DISTRIBUIDORA DE DULCES DEL NORTE": ["GUTIERREZ BOD 51 MERCADO DE ABASTOS GUADALUPE", "GUTIERREZ ESPINOSA"]}, "WMTY17": {"COMERCIAL TREVINO": ["MATRIZ"], "DISTRIBUIDORA DE DULCES UGARTE": ["MATRIZ"]}, "WMTY2": {"DISTRIBUIDORA DE DULCES DEL NORTE": ["GUTIERREZ PLAZA ABASTOS"], "MAYOREO DE ABARROTES JM": ["JUAREZ MTY"]}, "WMTY3": {"PROVEEDORA DE DULCERIAS": ["JUAN MENDEZ"]}, "WMTY4": {"DISTRIBUIDORA DE DULCES DEL NORTE": ["GUTIERREZ ESPINOSA"]}, "WMTY5": {"DISTRIBUIDORA DE DULCES UGARTE": ["SOLIDARIDAD"]}, "WMTY6": {"MAYOREO DE ABARROTES JM": ["SOLIDARIDAD"]}, "WMTY7": {"PROVEEDORA DE DULCERIAS": ["AV MEXICO"]}, "WMTY8": {"DISTRIBUIDORA DE DULCES UGARTE": ["MATRIZ"]}, "WMTY9": {"DISTRIBUIDORA DE DULCES DEL NORTE": ["GUTIERREZ BOD 51 MERCADO DE ABASTOS GUADALUPE"], "PROVEEDORA DE DULCERIAS": ["BODEGA 52", "BODEGA 90"]}, "WNAY1": {"FRANCISCO ARELLANO IBARRA": ["RANITA ABASTOS"], "HUMBERTO RODRIGUEZ FAUSTO": ["DIANA CAZADORA", "QUERETARO"]}, "WNAY2": {"HUMBERTO RODRIGUEZ FAUSTO": ["MATRIZ"]}, "WOAX1": {"DISTRIBUIDORA LUDI": ["T3 CENTRAL", "T6 REFORMA"]}, "WOAX2": {"DISTRIBUIDORA LUDI": ["T1 SIMBOLOS", "T2 MINA"]}, "WOAX3": {"DISTRIBUIDORA LUDI": ["T12 20 DE NOVIEMBRE", "T7 SANTA ROSA"]}, "WOAX4": {"DISTRIBUIDORA LUDI": ["T10 CENTRAL", "T8 CENTRAL"]}, "WOAX5": {"DISTRIBUIDORA LUDI": ["T14 XOXOCOTLAN", "T5 PLAZA V"]}, "WOAX6": {"DISTRIBUIDORA LUDI": ["T13 EXPERIMENTAL", "T15 OCOTLAN", "T4 CENTRAL"]}, "WPUE1": {"CORPORATIVO DE DULCES Y CHOCOLATES": ["BODEGA 23", "SUC CHOCOLATE"]}, "WPUE10": {"CORPORATIVO DE DULCES Y CHOCOLATES": ["SUCURSAL MATRIZ"]}, "WPUE11": {"CORPORATIVO DE DULCES Y CHOCOLATES": ["SUC 11 SUR"]}, "WPUE12": {"CORPORATIVO DE DULCES Y CHOCOLATES": ["SUC 10 PONIENTE"]}, "WPUE13": {"PROVEEDORA DE ABARROTES RIVERA": ["LGB BALCONES", "LGB LOMA BELLA", "LGB SANTA CLARA", "LGB XILOTZINGO"]}, "WPUE14": {"DULCERIA SUSY": ["DULCERIA SUSY PUEBLA"]}, "WPUE15": {"PROVEEDORA DE ABARROTES RIVERA": ["LGB 14 SUR", "LGB AMALUCAN", "LGB CHAPULTEPEC", "LGB CLAVIJERO"]}, "WPUE16": {"COMERCIALIZADORA RAGON": ["RAGON"], "DIDU FIESTAS": ["4 PONIENTE"]}, "WPUE17": {"PROVEEDORA DE ABARROTES RIVERA": ["LGB UNIDAD COMERCIAL", "XONACATEPEC"]}, "WPUE18": {"CORPORATIVO DE DULCES Y CHOCOLATES": ["SUC CORPORATIVO"]}, "WPUE19": {"CORPORATIVO DE DULCES Y CHOCOLATES": ["SUC 12 PONIENTE JR"]}, "WPUE2": {"DULCERIA SUSY": ["DULCERIA SUSY PUEBLA"]}, "WPUE20": {"ABARROTERA HIDALGO DE TEHUACAN": ["LA CORONA DE TEHUACAN"]}, "WPUE21": {"PROVEEDORA DE ABARROTES RIVERA": ["LGB INDEPENDENCIA", "LGB LA NORIA", "LGB ZAPATA"]}, "WPUE22": {"ABARROTES CADENA": ["ACSAPACK", "TABARATO"]}, "WPUE23": {"CORPORATIVO DE DULCES Y CHOCOLATES": ["SUCURSAL MATRIZ"]}, "WPUE24": {"CORPORATIVO DE DULCES Y CHOCOLATES": ["SUCURSAL MATRIZ"]}, "WPUE25": {"CORPORATIVO DE DULCES Y CHOCOLATES": ["SUC CORPORATIVO"]}, "WPUE26": {"ALFREDO HERNANDEZ MENDOZA": ["CHIGNAULINGO"]}, "WPUE27": {"PROVEEDORA DE ABARROTES RIVERA": ["LGB CHOLULA", "LGB FORJADORES", "LGB MOMOXPAN"]}, "WPUE28": {"CORPORATIVO DE DULCES Y CHOCOLATES": ["SUC 2 NORTE"]}, "WPUE29": {"CORPORATIVO DE DULCES Y CHOCOLATES": ["SUC AZÚCAR"]}, "WPUE3": {"DULCERIA SUSY": ["DULCERIA SUSY PUEBLA"]}, "WPUE30": {"PROVEEDORA DE ABARROTES RIVERA": ["LGB BUENAVISTA", "LGB CEDA", "LGB SUC SAN JERONIMO 61", "LGB VILLA FRONTERA"]}, "WPUE31": {"PROVEEDORA DE ABARROTES RIVERA": ["LGB GARITA", "LGB LA ROSA", "LGB REFORMA", "LGB UNIDAD COMERCIAL"]}, "WPUE32": {"CORPORATIVO DE DULCES Y CHOCOLATES": ["SUC CORPORATIVO"]}, "WPUE33": {"ALFREDO HERNANDEZ MENDOZA": ["SUC CUAUHTEMOC", "SUC HIDALGO", "SUC XOLOCO"]}, "WPUE4": {"CORPORATIVO DE DULCES Y CHOCOLATES": ["SUC 14 PONIENTE"]}, "WPUE5": {"ABARROTERA HIDALGO DE TEHUACAN": ["LA CORONA DE TEHUACAN"], "ABARROTES EL GALLO DE TEHUACAN": ["EL GALLO"]}, "WPUE6": {"CORPORATIVO DE DULCES Y CHOCOLATES": ["SUC CORPORATIVO"]}, "WPUE7": {"CORPORATIVO DE DULCES Y CHOCOLATES": ["SUC CORPORATIVO"]}, "WPUE8": {"CORPORATIVO DE DULCES Y CHOCOLATES": ["SUC 11 SUR"]}, "WPUE9": {"CORPORATIVO DE DULCES Y CHOCOLATES": ["SUC 12 PONIENTE"]}, "WQRO1": {"DULCERIAS QUERETARO": ["DULCERIAS QUERETARO ABASTOS", "DULCERIAS QUERETARO SUC SATELITE"]}, "WQRO2": {"SERVICIO COMERCIAL GARIS": ["QUERÉTARO HUIMILPAN"]}, "WQRO3": {"DULCERIAS QUERETARO": ["ESCOBEDO", "SUC PIE DE LA CUESTA"]}, "WQRO5": {"DULCERIAS QUERETARO": ["DULCERIAS QUERETARO ABASTOS"]}, "WQRO7": {"SERVICIO COMERCIAL GARIS": ["QUERÉTARO HUIMILPAN"]}, "WQRO8": {"DESARROLLO COMERCIAL ABARROTERO": ["BASICOS  QUERETARO"], "SERVICIO COMERCIAL GARIS": ["CASA BLANCA", "SAN JUAN DEL RIO"]}, "WSIN1": {"ALEJANDRO DELGADO NORIEGA": ["LOS MOCHIS SINALOA"], "OSUNA DULCERIAS": ["DULCERIA EL GIRASOL"]}, "WSIN10": {"ALEJANDRO DELGADO NORIEGA": ["TERESITA CARRASCO", "TERESITA ESCOBEDO", "TERESITA ROSALES", "TERESTIA SANTA FE"], "PARRA TORRES JOSE DIEGO": ["DULCICENTRO RUBI"]}, "WSIN11": {"CASA AYALA DEL NOROESTE": ["CENTRO DULCERO CENTRO"], "DULCERIA YOLI": ["LOS MOCHIS SINALOA"], "MARIA DE JESUS BOJORQUEZ": ["BOJORQUE LA FLOR CENTRO"]}, "WSIN2": {"ALEJANDRO DELGADO NORIEGA": ["TERESITA BENJAMIN 1", "TERESITA BENJAMIN 2", "TERESITA BUENOS AIRES", "TERESITA PLAZA SUR", "TERESITA SAN ISIDRO", "TERESITA TORRES"], "PARRA TORRES JOSE DIEGO": ["DULCICENTRO SAN RAFAEL"]}, "WSIN3": {"ALEJANDRO DELGADO NORIEGA": ["TERESITA BRAVO", "TERESITA CONQUISTA", "TERESITA UDO", "TERESITA UNIVERSITARIOS", "TERESITA VALLE ALTO", "TERESTIA HUMAYYA"], "FERNANDO LIZARRAGA VELARDE": ["COMERCIALISADORA LIZARRAGA", "DISTIRBUIDORA LIZARRAGA"]}, "WSIN4": {"ALEJANDRO DELGADO NORIEGA": ["TERESITA CASETA 4", "TERESITA LOMBARDO", "TERESITA PLAZA FIESTA 1", "TERESITA PLAZA FIESTA 2", "TERESITA QUINTAS 1", "TERESITA TIERRA BLANCA", "TERESTIA QUINSTAS 2"]}, "WSIN5": {"ALEJANDRO DELGADO NORIEGA": ["TERESITA NAVOLATO"], "RADAMES GAXIOLA CAMACHO": ["DISTRIBUCENTRO LA JUAREZ", "DISTRIBUCENTRO NAVOLATO", "DISTRIBUCENTRO TRES RIOS"]}, "WSIN6": {"ALEJANDRO DELGADO NORIEGA": ["TERESITA MAYOREO"]}, "WSIN7": {"DULCERIA YOLI": ["COLOSIO", "MATRIZ"]}, "WSIN8": {"ALEJANDRO DELGADO NORIEGA": ["TERESITA EJERCITO", "TERESITA JUAREZ", "TERESITA MAZATLAN CENTRO"], "DULCERIA OSUNA HERMANOS": ["GIRASOL"], "SUPER DULCERIA VALDEZ": ["VALCEZ LEY DEL MAR", "VALDEZ BODEGA", "VALDEZ CENTRO", "VALDEZ JUAREZ"]}, "WSIN9": {"ALEJANDRO DELGADO NORIEGA": ["TERESITA ALTURAS DEL SUR", "TERESITA BUGAMBILIAS 1", "TERESITA BUGAMBILIAS 2", "TERESITA CIUDADES HERMANAS", "TERESITA MATRIZ"], "MANUEL ALFONSO RAMOS ANGULO": ["MANUEL ALFONSO RAMOS ANGULO"]}, "WSLP2": {"ABARROTES IBAGUE": ["MATRIZ"], "GRUPO DULCERO ABOYTES": ["ABOYTES ABASTOS 279", "PIPON ABASTOS 140", "PIPON CEREALES"]}, "WSLP4": {"DAPSA MAYORISTA Y CIA": ["MATRIZ DAPSA", "SUCURSAL GALVEZ 745", "SUCURSAL P MORENO"]}, "WSLP5": {"DAPSA MAYORISTA Y CIA": ["SUCURSAL GALVEZ"], "SERVICIO COMERCIAL GARIS": ["SAN LUIS POTOSÍ"]}, "WSON1": {"CASA AYALA DEL NOROESTE": ["MANANTIALES"], "COMERCIAL ZAZUETA": ["COMERCIAL ZAZUETA"], "JORGE LUIS VELAZQUEZ PADILLA": ["CANDYVEL PROGRESO"], "LUIS CARLOS RASCON GARCIA": ["LUISITO CENTRO"], "ROMANA AISPURO RUIZ": ["DULCERIA GABI"], "ZAZUETA COMERCIAL DE HERMOSILLO": ["ZAZUETA COMERCIAL HERMOSILLO"]}, "WSON2": {"LUIS CARLOS RASCON GARCIA": ["LUISITO BODEGA", "LUISITO MAYORCA", "LUISITO VILDOSOLA"]}, "WSON3": {"ALEJANDRO DELGADO NORIEGA": ["TERESITA SOLIDARIDAD"], "ANA ALICIA JIMENEZ GARCIA": ["LA PIÑATA"], "CASA AYALA DEL NOROESTE": ["CENTRO DULCERO HERMOSILLO"], "JORGE LUIS VELAZQUEZ PADILLA": ["CANDYVEL QUIROGA"]}, "WSON4": {"CASA AYALA DEL NOROESTE": ["CENTRO DULCERO MATRIZ"]}, "WSON6": {"CASA AYALA DEL NOROESTE": ["CENTRO DULCERO NO REELECCION"], "SARAH MARGARITA SANCHEZ MACHADO": ["EL MUNDO DE LOS DULCES"]}, "WSON7": {"CASA AYALA DEL NOROESTE": ["ABARROTERA UNION", "CENTRO DULCERO NAVOJOA", "PANALITO", "ZACATECANA"], "EL PALACIO DEL DULCE": ["EL PALACIO DEL DULCE LA TLAXCALA"], "JUAN SALVADOR RUIZ CAMPOY": ["LA CASITA"]}, "WTAB1": {"ABARROTERA SANCHEZ": ["SANCHEZ CENTRAL ABASTO", "SANCHEZ POMNOCA 7", "SANCHEZ VALLE 5", "SANCHEZ VALLE 6", "SUPER SANCHEZ CENTRAL DE BASTO"], "ABARROTES MONTERREY": ["MOINTERREY POMOCA 3", "MONTERREY CENTRAL DE ABASTO", "MONTERREY LOMITAS", "MONTERREY POMOCA 1", "MONTERREY VALLE 2", "MONTERREY VALLE 4", "MONTERREY VALLE 5", "MONTERREY VALLE 6"], "DULCERIA LA ESTRELLA": ["ESTRELLA CENTRAL DE ABASTO"], "RIQRAS": ["RIQRAS CENTRAL DE ABASTO", "RIQRAS PINOSUAREZ", "RIQRAS PRIMAVERA 1", "RIQRAS PRIMAVERA 2", "RIQRAS PRIMAVERA 3"]}, "WTAB10": {"ABARROTERA SANCHEZ": ["SANCHEZ CARDENAS 1", "SANCHEZ CARDENAS 2"], "ABARROTES MONTERREY": ["ABARROTES MONTERREY CARDENAS 6", "ABARROTES MONTERREY CARDENAS 9"], "DULCERIA LA ESTRELLA": ["DULCERÍA CHANGARREO CARDENAS 3", "DULCERÍA CHANGARREO CARDENAS BAMBINA", "DULCERÍA LA ESTRELLA CARDENAS 2", "DULCERÍA LA ESTRELLA CARDENAS 4", "ESTRELLA 1"], "SANDRA PAOLA PEREZ PERALTA": ["DULCERIAS FABICHIN"]}, "WTAB4": {"ABARROTERA SANCHEZ": ["SANCHEZ ARMENIA", "SANCHEZ BIOLOGOS", "SANCHEZ CAMINO REAL", "SANCHEZ GAVIOTA 6", "SANCHEZ MERCADO DE A SIERRA", "SANCHEZ MONAL", "SANCHEZ PALOMARES", "SANCHEZ TORNOLARGO", "SANCHEZ TRIUNFO LA MANGA", "SANCHEZ VULCANOLOGOS"], "ABARROTES MONTERREY": ["MONTERREY GAVIOTAS 3", "MONTERREY GAVIOTAS 4", "MONTERREY GAVIOTAS 6", "MONTERREY GAVIOTAS 7", "MONTERREY MERCADO D ELA SIERRA", "MONTERREY PRIMAVERA 4"], "DULCERIA LA ESTRELLA": ["DULCERIA LA ESTRELLA PLAZA CRISTAL"]}, "WTAB7": {"CENTRO DISTRIBUIDOR DE ARTICULOS": ["CENTRO DISTRIBUIDOR DE ARTICULOS"], "DULCERIA LA ESTRELLA": ["DULCERIA LA ESTRELLA PRIMAVERA 1", "DULCERIA LA ESTRELLA PRIMAVERA 2", "DULCERIA LA ESTRELLA PRIMAVERA 3", "DULCERÍA LA ESTRELLA PERIFERICO"], "RIQRAS": ["RIQRAS TAMULTE"]}, "WTAM10": {"ALMACENES IBARRA": ["ALMACENES IBARRA ALEMAN", "ALMACENES IBARRA BULEVARD", "ALMACENES IBARRA CAÑERA", "ALMACENES IBARRA GALEANA", "ALMACENES IBARRA PLAZA"]}, "WTAM4": {"ALMACENES IBARRA": ["ALMACENES IBARRA  13 DE ENERO", "ALMACENES IBARRA CURVA", "MAR DE DULCES MADERO", "MAR DE DULCES NORTE"], "DULCERIA EL PAJARO LOCO DE VICTORIA": ["PAJARO LOCO EJERCITO MEXICANO", "PAJARO LOCO NORTE"]}, "WTAM5": {"ALMACENES IBARRA": ["ALMACENES IBARRA AHORRO", "ALMACENES IBARRA LA PAZ"], "DULCERIA EL PAJARO LOCO DE VICTORIA": ["PAJARO LOCO 5 HIDALGO", "PAJARO LOCO BERRIOZABAL", "PAJARO LOCO CENTRAL", "PAJARO LOCO ILUSTRES", "PAJARO LOCO INDUSTRIAL", "PAJARO LOCO MORELOS", "PAJARO LOCO TAMATAN"]}, "WTAM7": {"ALMACENES IBARRA": ["SUBODEGA LONGORIA"], "CENTRO COMERCIAL GUAJARDO": ["GUAJARDO ALMAGUER", "GUAJARDO JUAREZ", "GUJARDO JARACHINA"], "COMERCIAL TREVINO": ["LAS FLORES"], "DULCERIA EL PAJARO LOCO DE VICTORIA": ["DULCERIA PAJARO LOCO CENTRO"]}, "WTAM8": {"ALMACENES IBARRA": ["ALMACENES IBARRA MONTE ALTO", "ALMACENES IBARRA MONTERREY", "ALMACENES IBARRA PEDRERA", "MAR DE DULCES ALTAMIRA", "MAR DE DULCES CENTRO"], "DULCERIA EL PAJARO LOCO DE VICTORIA": ["PAJARO LOCO ALTAMIRA", "PAJARO LOCO MERCADO CENTRO"]}, "WTAM9": {"ALMACENES IBARRA": ["SUBODEGA JOYA", "SUBODEGA MIL CUMBRES", "SUBODEGA PUERTA DEL SOL"], "CENTRO COMERCIAL GUAJARDO": ["GUAJARDO VILLAS"], "COMERCIAL TREVINO": ["COMERCIAL TREVIÑO 1"], "DULCERIA EL PAJARO LOCO DE VICTORIA": ["PAJARO LOCO OCCIDENTAL"], "ROLANDO GARZA RODRIGUEZ": ["MATRIZ"]}, "WVER1": {"DULCERA LA JOSEFINA": ["BODEGA"]}, "WVER10": {"LA INDUSTRIAL DEL GOLFO DE VERACRUZ": ["LA JOSEFINA MATRIZ", "LA JOSEFINA MORALES", "LA JOSEFINA PINOS"], "SERVICIO COMERCIAL GARIS": ["VERACRUZ"]}, "WVER11": {"DISTRIBUIDORA DE PERFUMERIA Y": ["ACAYUCAN", "ACAYUCAN II"], "DULCERIA JIMMY": ["ANTONIO PLAZA", "MIGUEL HIDALGO"]}, "WVER12": {"DISTRIBUIDORA DE PERFUMERIA Y": ["DULCERIA", "GAVIOTAS", "OLMECA", "PALMITAS", "QUEVEDO", "ZAPATA"]}, "WVER13": {"DULCERA LA JOSEFINA": ["SAN ANDRES"]}, "WVER2": {"DULCERA LA JOSEFINA": ["CALLE 7"]}, "WVER21": {"DULCERIA EL PAYASO": ["EL PAYASO"], "DULCERIA JIMMY": ["MOCTEZUMAC"]}, "WVER22": {"DISTRIBUIDORA DE PERFUMERIA Y": ["CENTRO JUAREZ", "DIPEPSA TRANSPORTISTAS", "DIPEPSA UNIVERSIDAD", "DULCERIA EXPRESS", "FCO VILLA", "HIDALGO"]}, "WVER3": {"ALFREDO HERNANDEZ MENDOZA": ["LA ECONOMICA PEROTE 1", "LA ECONOMICA PEROTE 2"], "PROVEEDORA DE ABARROTES RIVERA": ["LA GRAN BODEGA PEROTE"]}, "WVER4": {"DULCERA LA JOSEFINA": ["CALLE 7", "JOSEFINA MERCADO CORDOBA"], "MEXICANA DE ABARROTES": ["SUC CORDOBA"]}, "WVER5": {"LA INDUSTRIAL DEL GOLFO DE VERACRUZ": ["COLON", "SANTA ANA"], "SERVICIO COMERCIAL GARIS": ["MALIBRAN"]}, "WVER6": {"DULCERA LA JOSEFINA": ["SAN DIMAS"]}, "WVER7": {"DISTRIBUIDORA DE PERFUMERIA Y": ["DIPEPSA CENTRAL DE ABASTOS", "LERDO", "PLAYON"], "MEXICANA DE ABARROTES": ["SUC MINATITLAN"]}, "WVER8": {"DULCERA LA JOSEFINA": ["SAN DIMAS"]}, "WVER9": {"LA INDUSTRIAL DEL GOLFO DE VERACRUZ": ["LA JOSEFINA MATRIZ"]}, "WZAC1": {"ABARROTES MENDEZ SERRANO": ["MATRIZ ZACATECAS"]}, "WZAC2": {"GRUPO DULCERO ABOYTES": ["SUC ABASTOS", "SUC ABUELITA", "SUC ALAMEDA", "SUC CENTRO", "SUC ROSITA"]}, "WZAC3": {"ABARROTES MENDEZ SERRANO": ["ABASTOS ZACATECAS"]}, "WZAC4": {"ABARROTES MENDEZ SERRANO": ["ABASTOS ZACATECAS", "MATRIZ ZACATECAS"]}};
-var gLat=null,gLng=null;
-function iGPS(){if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(p){gLat=p.coords.latitude.toFixed(6);gLng=p.coords.longitude.toFixed(6);var gi=document.getElementById("gI");gi.className="gi s";gi.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';var gl=document.getElementById("gL");gl.className="gl s";gl.textContent="Ubicacion capturada";document.getElementById("gD").textContent=gLat+", "+gLng;cF();},function(e){var gi=document.getElementById("gI");gi.className="gi e";var gl=document.getElementById("gL");gl.className="gl e";gl.textContent="Error al obtener ubicacion";document.getElementById("gD").textContent="Activa el GPS e intenta de nuevo";},{enableHighAccuracy:true,timeout:15000});}}
-function uDT(){var n=new Date();var d=["DOM","LUN","MAR","MIE","JUE","VIE","SAB"];var dd=String(n.getDate()).padStart(2,"0");var mm=String(n.getMonth()+1).padStart(2,"0");var yy=n.getFullYear();var hh=String(n.getHours()).padStart(2,"0");var mi=String(n.getMinutes()).padStart(2,"0");document.getElementById("dF").textContent=dd+"/"+mm+"/"+yy;document.getElementById("dH").textContent=hh+":"+mi;document.getElementById("dD").textContent=d[n.getDay()];}
-function pSel(sel,items,ph){sel.innerHTML="<option value=\"\">" + ph + "</option>";for(var i=0;i<items.length;i++){var o=document.createElement("option");o.value=items[i];o.textContent=items[i];sel.appendChild(o);}sel.disabled=false;}
-function cF(){var v1=document.getElementById("sR").value;var v2=document.getElementById("sL").value;var v3=document.getElementById("sU").value;var v4=document.getElementById("iM").value.trim();var v5=document.getElementById("cV").value;var v6=document.getElementById("sX").value;var vals=[v1,v2,v3,v4,v5,v6];var f=0;for(var i=0;i<vals.length;i++){if(vals[i]){f++;document.getElementById("s"+(i+1)).className="sp d";}else{document.getElementById("s"+(i+1)).className=(i===f)?"sp a":"sp";}}document.getElementById("bC").disabled=!(v1&&v2&&v3&&v4&&v5&&v6&&gLat);}
-document.addEventListener("DOMContentLoaded",function(){
-iGPS();uDT();setInterval(uDT,30000);
-var sR=document.getElementById("sR");
-var sL=document.getElementById("sL");
-var sU=document.getElementById("sU");
-var cSi=document.getElementById("cS");
-var cDd=document.getElementById("cD");
-var cVh=document.getElementById("cV");
-var sX=document.getElementById("sX");
-var regs=Object.keys(RL).sort();
-for(var i=0;i<regs.length;i++){var o=document.createElement("option");o.value=regs[i];o.textContent=regs[i];sR.appendChild(o);}
-document.getElementById("rC").textContent="("+regs.length+")";
-sR.addEventListener("change",function(){sL.innerHTML="<option value=\"\">" + "-- Selecciona LT --" + "</option>";sL.disabled=true;sU.innerHTML="<option value=\"\">" + "-- Selecciona primero un LT --" + "</option>";sU.disabled=true;cSi.value="";cSi.placeholder="-- Selecciona primero una ruta --";cSi.disabled=true;cVh.value="";sX.innerHTML="<option value=\"\">" + "-- Selecciona primero un cliente --" + "</option>";sX.disabled=true;document.getElementById("lC").textContent="";document.getElementById("uC").textContent="";document.getElementById("cC").textContent="";document.getElementById("xC").textContent="";if(this.value&&RL[this.value]){pSel(sL,RL[this.value],"-- Selecciona LT --");document.getElementById("lC").textContent="("+RL[this.value].length+")";}cF();});
-sL.addEventListener("change",function(){sU.innerHTML="<option value=\"\">" + "-- Selecciona Ruta --" + "</option>";sU.disabled=true;cSi.value="";cSi.placeholder="-- Selecciona primero una ruta --";cSi.disabled=true;cVh.value="";sX.innerHTML="<option value=\"\">" + "-- Selecciona primero un cliente --" + "</option>";sX.disabled=true;document.getElementById("uC").textContent="";document.getElementById("cC").textContent="";document.getElementById("xC").textContent="";if(this.value&&LR[this.value]){pSel(sU,LR[this.value],"-- Selecciona Ruta --");document.getElementById("uC").textContent="("+LR[this.value].length+")";}cF();});
-sU.addEventListener("change",function(){cSi.value="";cVh.value="";sX.innerHTML="<option value=\"\">" + "-- Selecciona primero un cliente --" + "</option>";sX.disabled=true;document.getElementById("cC").textContent="";document.getElementById("xC").textContent="";if(this.value&&RC[this.value]){var cls=Object.keys(RC[this.value]).sort();cSi.disabled=false;cSi.placeholder="Buscar cliente ("+cls.length+" disponibles)";document.getElementById("cC").textContent="("+cls.length+")";cSi.setAttribute("data-clients",JSON.stringify(cls));}else{cSi.disabled=true;cSi.placeholder="-- Selecciona primero una ruta --";}cF();});
-cSi.addEventListener("focus",function(){if(!this.disabled){var cls=JSON.parse(this.getAttribute("data-clients")||"[]");showDD(cDd,cls,"");}});
-cSi.addEventListener("input",function(){cVh.value="";var cls=JSON.parse(this.getAttribute("data-clients")||"[]");showDD(cDd,cls,this.value);cF();});
-cSi.addEventListener("blur",function(){setTimeout(function(){cDd.style.display="none";},200);});
-function showDD(dd,items,f){dd.innerHTML="";var fu=f.toUpperCase();var fi=[];for(var i=0;i<items.length;i++){if(items[i].toUpperCase().indexOf(fu)>=0)fi.push(items[i]);}if(!fi.length){dd.style.display="none";return;}var max=fi.length>50?50:fi.length;for(var i=0;i<max;i++){var d=document.createElement("div");d.className="dx";d.textContent=fi[i];d.addEventListener("mousedown",function(e){e.preventDefault();var val=this.textContent;cSi.value=val;cVh.value=val;dd.style.display="none";var ruta=sU.value;if(ruta&&RC[ruta]&&RC[ruta][val]){var sucs=RC[ruta][val];pSel(sX,sucs,"-- Selecciona Sucursal --");document.getElementById("xC").textContent="("+sucs.length+")";}cF();});dd.appendChild(d);}dd.style.display="block";}
-sX.addEventListener("change",function(){cF();});
-document.getElementById("iM").addEventListener("input",function(){cF();});
-document.getElementById("bC").addEventListener("click",function(){var n=new Date();var dd=String(n.getDate()).padStart(2,"0");var mm=String(n.getMonth()+1).padStart(2,"0");var yy=n.getFullYear();var hh=String(n.getHours()).padStart(2,"0");var mi=String(n.getMinutes()).padStart(2,"0");document.getElementById("zR").textContent=sR.value;document.getElementById("zL").textContent=sL.value;document.getElementById("zU").textContent=sU.value;document.getElementById("zI").textContent=document.getElementById("iM").value;document.getElementById("zC").textContent=cVh.value;document.getElementById("zX").textContent=sX.value;document.getElementById("zG").textContent=gLat+", "+gLng;document.getElementById("zF").textContent=dd+"/"+mm+"/"+yy+" "+hh+":"+mi;document.getElementById("smC").style.display="block";this.textContent="Check-in Registrado";this.disabled=true;document.getElementById("bF").style.display="block";});
-document.getElementById("bF").addEventListener("click",function(){alert("Los links de Microsoft Forms aun no estan configurados.");});
+// ============================================================
+// CONFIGURACIÓN - LIGA DE GOOGLE APPS SCRIPT
+// ============================================================
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw15outawv74Rhm2x70ceqPIzyBZadUoFqnAOqjlEPlyMrCO3PugAAXqgL7h2rgqz0/exec';
+
+// ============================================================
+// ESTADO GLOBAL
+// ============================================================
+let coordenadas = { lat: null, lng: null, precision: null, timestamp: null };
+
+// ============================================================
+// PROGRESS BAR
+// ============================================================
+function actualizarProgreso() {
+    var s1 = document.getElementById('step1');
+    var s2 = document.getElementById('step2');
+    var s3 = document.getElementById('step3');
+
+    var regional = document.getElementById('regional').value;
+    var idMerc = document.getElementById('idMercaderista').value;
+    var cliente = document.getElementById('cliente').value;
+    var catSel = document.querySelector('input[name="categoria"]:checked');
+
+    if (regional && idMerc.length === 8) {
+        s1.className = 'status-step done';
+    } else if (regional || idMerc) {
+        s1.className = 'status-step active';
+    } else {
+        s1.className = 'status-step';
+    }
+
+    if (cliente && coordenadas.lat) {
+        s2.className = 'status-step done';
+    } else if (cliente || coordenadas.lat) {
+        s2.className = 'status-step active';
+    } else {
+        s2.className = 'status-step';
+    }
+
+    if (catSel) {
+        s3.className = 'status-step done';
+    } else {
+        s3.className = 'status-step';
+    }
+}
+
+document.querySelectorAll('select, input').forEach(function(el) {
+    el.addEventListener('change', actualizarProgreso);
+    el.addEventListener('input', actualizarProgreso);
+});
+
+// ============================================================
+// GPS - CAPTURA DE COORDENADAS
+// ============================================================
+function obtenerCoordenadas() {
+    var btn = document.getElementById('btnGPS');
+    var status = document.getElementById('gpsStatus');
+    var content = document.getElementById('gpsContent');
+
+    btn.disabled = true;
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Obteniendo ubicación...';
+
+    if (!navigator.geolocation) {
+        mostrarGPSError('Tu navegador no soporta geolocalización.');
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+        function(pos) {
+            coordenadas.lat = pos.coords.latitude;
+            coordenadas.lng = pos.coords.longitude;
+            coordenadas.precision = Math.round(pos.coords.accuracy);
+            coordenadas.timestamp = new Date().toLocaleString('es-MX', { timeZone: 'America/Mexico_City' });
+
+            status.style.display = 'block';
+            status.className = 'gps-status success';
+            content.innerHTML =
+                '✅ <strong>Ubicación capturada</strong><br>' +
+                '<div class="coords-display">Lat: ' + coordenadas.lat.toFixed(6) + ', Lng: ' + coordenadas.lng.toFixed(6) + '</div>' +
+                '<div class="meta">Precisión: ±' + coordenadas.precision + ' metros &bull; ' + coordenadas.timestamp + '</div>' +
+                '<button class="copy-btn" onclick="copiarCoords()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar coordenadas</button>';
+
+            btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Actualizar ubicación';
+            btn.disabled = false;
+
+            actualizarProgreso();
+            mostrarToast('📍 Ubicación capturada correctamente');
+        },
+        function(err) {
+            var msg = 'Error desconocido';
+            if (err.code === 1) msg = 'Permiso denegado. Activa el GPS y permite acceso a ubicación.';
+            if (err.code === 2) msg = 'No se pudo obtener la ubicación. Verifica tu GPS.';
+            if (err.code === 3) msg = 'Tiempo agotado. Intenta en un lugar con mejor señal.';
+            mostrarGPSError(msg);
+        },
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+    );
+}
+
+function mostrarGPSError(msg) {
+    var status = document.getElementById('gpsStatus');
+    var content = document.getElementById('gpsContent');
+    var btn = document.getElementById('btnGPS');
+
+    status.style.display = 'block';
+    status.className = 'gps-status error';
+    content.innerHTML = '❌ ' + msg;
+
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Reintentar';
+    btn.disabled = false;
+}
+
+function copiarCoords() {
+    var texto = coordenadas.lat.toFixed(6) + ', ' + coordenadas.lng.toFixed(6);
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(texto).then(function() {
+            mostrarToast('📋 Coordenadas copiadas: ' + texto);
+        });
+    } else {
+        prompt('Copia estas coordenadas:', texto);
+    }
+}
+
+// ============================================================
+// VALIDACIÓN ID MERCADERISTA
+// ============================================================
+document.getElementById('idMercaderista').addEventListener('input', function() {
+    this.value = this.value.replace(/[^0-9]/g, '');
+    var errEl = document.getElementById('errId');
+    if (this.value.length > 0 && this.value.length !== 8) {
+        errEl.style.display = 'block';
+    } else {
+        errEl.style.display = 'none';
+    }
+});
+
+// ============================================================
+// INICIAR AUDITORÍA - ENVIAR A GOOGLE SHEETS
+// ============================================================
+function iniciarAuditoria() {
+    var regional = document.getElementById('regional').value;
+    var lider = document.getElementById('lider').value;
+    var ruta = document.getElementById('ruta').value;
+    var idMerc = document.getElementById('idMercaderista').value;
+    var cliente = document.getElementById('cliente').value;
+    var sucursal = document.getElementById('sucursal').value;
+    var catRadio = document.querySelector('input[name="categoria"]:checked');
+    var categoria = catRadio ? catRadio.value : '';
+
+    // Validaciones
+    var errores = [];
+    if (!regional) errores.push('Regional');
+    if (!lider) errores.push('Líder de Territorio');
+    if (!ruta) errores.push('Ruta Asignada');
+    if (!idMerc || idMerc.length !== 8) errores.push('ID Mercaderista (8 dígitos)');
+    if (!cliente) errores.push('Cliente / Cadena');
+    if (!sucursal) errores.push('Sucursal');
+    if (!coordenadas.lat) errores.push('Ubicación GPS (presiona "Obtener mis coordenadas")');
+    if (!categoria) errores.push('Categoría a Auditar');
+
+    if (errores.length > 0) {
+        alert('⚠️ Completa los siguientes campos:\n\n• ' + errores.join('\n• '));
+        return;
+    }
+
+    // Cambiar estado del botón
+    var btn = document.getElementById('btnIniciar');
+    btn.disabled = true;
+    btn.textContent = '💾 Guardando registro...';
+
+    // Preparar datos
+    var datos = {
+        regional: regional,
+        lider: lider,
+        ruta: ruta,
+        idMercaderista: idMerc,
+        cliente: cliente,
+        sucursal: sucursal,
+        categoria: categoria,
+        latitud: coordenadas.lat,
+        longitud: coordenadas.lng,
+        precision: coordenadas.precision
+    };
+
+    // Enviar a Google Sheets vía Apps Script
+    fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(datos)
+    })
+    .then(function() {
+        mostrarToast('✅ Registro guardado en Google Sheets');
+        guardarHistorial(categoria, cliente, sucursal);
+
+        btn.disabled = false;
+        btn.textContent = '🚀 Iniciar Auditoría';
+
+        alert(
+            '✅ Registro guardado exitosamente\n\n' +
+            '📍 Coordenadas: ' + coordenadas.lat.toFixed(6) + ', ' + coordenadas.lng.toFixed(6) + '\n' +
+            '📏 Precisión: ±' + coordenadas.precision + ' metros\n' +
+            '🏪 PDV: ' + cliente + ' - ' + sucursal + '\n' +
+            '📋 Categoría: ' + categoria + '\n\n' +
+            '📊 Los datos se guardaron en tu Google Sheet.'
+        );
+    })
+    .catch(function(error) {
+        btn.disabled = false;
+        btn.textContent = '🚀 Iniciar Auditoría';
+        mostrarToast('❌ Error al guardar. Verifica tu conexión.');
+        console.error('Error:', error);
+    });
+}
+
+// ============================================================
+// HISTORIAL LOCAL DEL DÍA
+// ============================================================
+function guardarHistorial(categoria, cliente, sucursal) {
+    var hoy = new Date().toISOString().split('T')[0];
+    var historial = JSON.parse(localStorage.getItem('historial_visitas_v6') || '[]');
+
+    historial = historial.filter(function(r) { return r.fecha === hoy; });
+
+    historial.push({
+        fecha: hoy,
+        hora: new Date().toLocaleTimeString('es-MX', { timeZone: 'America/Mexico_City', hour: '2-digit', minute: '2-digit' }),
+        categoria: categoria,
+        cliente: cliente,
+        sucursal: sucursal,
+        coords: coordenadas.lat.toFixed(6) + ', ' + coordenadas.lng.toFixed(6)
+    });
+
+    localStorage.setItem('historial_visitas_v6', JSON.stringify(historial));
+    mostrarHistorial();
+}
+
+function mostrarHistorial() {
+    var hoy = new Date().toISOString().split('T')[0];
+    var historial = JSON.parse(localStorage.getItem('historial_visitas_v6') || '[]');
+    historial = historial.filter(function(r) { return r.fecha === hoy; });
+
+    var container = document.getElementById('historial');
+
+    if (historial.length === 0) {
+        container.innerHTML = '<div class="no-history">Aún no hay registros hoy</div>';
+        return;
+    }
+
+    var html = '';
+    for (var i = historial.length - 1; i >= 0; i--) {
+        var r = historial[i];
+        html += '<div class="history-item">' +
+            '<span class="h-time">' + r.hora + '</span>' +
+            '<span class="h-cat">' + r.categoria + '</span>' +
+            '<div class="h-detail">📍 ' + r.cliente + ' - ' + r.sucursal + ' | ' + r.coords + '</div>' +
+            '</div>';
+    }
+    container.innerHTML = html;
+}
+
+// ============================================================
+// TOAST NOTIFICATIONS
+// ============================================================
+function mostrarToast(msg) {
+    var toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.className = 'toast show';
+    setTimeout(function() {
+        toast.className = 'toast';
+    }, 3000);
+}
+
+// ============================================================
+// INICIALIZACIÓN
+// ============================================================
+mostrarHistorial();
+
+var idGuardado = localStorage.getItem('id_mercaderista_v6');
+if (idGuardado) {
+    document.getElementById('idMercaderista').value = idGuardado;
+}
+document.getElementById('idMercaderista').addEventListener('change', function() {
+    localStorage.setItem('id_mercaderista_v6', this.value);
 });
 </script>
+
 </body>
 </html>
