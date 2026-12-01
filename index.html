@@ -211,12 +211,39 @@ if(!gpsObtenido||!coordenadas.lat){if(!confirm('⚠️ Sin coordenadas GPS.\n¿C
 var btn=document.getElementById('btnIniciar');btn.disabled=true;btn.innerHTML='<span class="spinner"></span> Guardando...';
 var datos={regional:regional,lider:lider,ruta:ruta,idMercaderista:idMerc,cliente:cliente,sucursal:sucursal,categoria:categoria,
 latitud:coordenadas.lat||'Sin GPS',longitud:coordenadas.lng||'Sin GPS',precision:coordenadas.precision||'N/A'};
+
+var FORMS_URL={
+"GOMAS":"https://forms.gle/BqTtDuzNsdszAX3x9",
+"PALETAS VERO":"https://forms.gle/SNhzTmq8wczbjMEV8",
+"MIXTOS":"https://forms.gle/WCJJ3hsskN6mBDo4A",
+"DULCES MDLZ":"https://forms.gle/vDyuKyLt7QGed6Yi6",
+"CHOCOLATE":"https://forms.gle/Fmysn74KLcCiJmS78",
+"CHICLES":"https://forms.gle/n63DkPHRz8T5gLG89",
+"GALLETAS":"https://forms.gle/KQmoD9Di964F9XLv9"
+};
+
+function iniciarAuditoria(){var regional=document.getElementById('regional').value,lider=document.getElementById('lider').value;
+var ruta=document.getElementById('ruta').value,idMerc=document.getElementById('idMercaderista').value;
+var cliente=document.getElementById('cliente').value,sucursal=document.getElementById('sucursal').value;
+var catR=document.querySelector('input[name="categoria"]:checked'),categoria=catR?catR.value:'';
+var err=[];if(!regional)err.push('Regional');if(!lider)err.push('Líder de Territorio');
+if(!ruta)err.push('Ruta');if(!idMerc||idMerc.length!==8)err.push('ID Mercaderista (8 dígitos)');
+if(!cliente)err.push('Cliente');if(!sucursal)err.push('Sucursal');if(!categoria)err.push('Categoría');
+if(err.length>0){alert('⚠️ Completa:\n\n• '+err.join('\n• '));return;}
+if(!gpsObtenido||!coordenadas.lat){if(!confirm('⚠️ Sin coordenadas GPS.\n¿Continuar sin ubicación?'))return;}
+var btn=document.getElementById('btnIniciar');btn.disabled=true;btn.innerHTML='<span class="spinner"></span> Guardando...';
+var datos={regional:regional,lider:lider,ruta:ruta,idMercaderista:idMerc,cliente:cliente,sucursal:sucursal,categoria:categoria,
+latitud:coordenadas.lat||'Sin GPS',longitud:coordenadas.lng||'Sin GPS',precision:coordenadas.precision||'N/A'};
 fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(datos)})
 .then(function(){mostrarToast('✅ Guardado en Google Sheets');guardarHistorial(categoria,cliente,sucursal);
 btn.disabled=false;btn.textContent='🚀 Iniciar Auditoría';
 var ct=gpsObtenido?coordenadas.lat.toFixed(6)+', '+coordenadas.lng.toFixed(6):'Sin GPS';
-alert('✅ Registro guardado\n\n📍 '+ct+'\n🏪 '+cliente+' - '+sucursal+'\n📋 '+categoria+'\n👤 '+regional+'\n📌 '+lider+'\n🛣️ '+ruta);})
+alert('✅ Registro guardado\n\n📍 '+ct+'\n🏪 '+cliente+' - '+sucursal+'\n📋 '+categoria+'\n👤 '+regional+'\n📌 '+lider+'\n🛣️ '+ruta+'\n\nRedirigiendo al formulario de '+categoria+'...');
+var formUrl=FORMS_URL[categoria];
+if(formUrl){window.open(formUrl,'_blank');}
+else{alert('⚠️ No se encontró liga para: '+categoria);}})
 .catch(function(e){btn.disabled=false;btn.textContent='🚀 Iniciar Auditoría';mostrarToast('❌ Error. Verifica conexión.');});}
+
 
 function guardarHistorial(cat,cli,suc){var hoy=new Date().toISOString().split('T')[0];
 var h=JSON.parse(localStorage.getItem('hv9')||'[]');h=h.filter(function(r){return r.f===hoy;});
@@ -241,3 +268,4 @@ obtenerCoordenadas();
 </script>
 </body>
 </html>
+
